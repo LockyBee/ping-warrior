@@ -1,0 +1,92 @@
+/* Shared inlay and bevels. Border slices keep the corners at 45° on tall and wide panels. */
+:root {
+  --brass:linear-gradient(117deg,#88643d,#f0cf8b 12%,#98703e 26%,#745032 40%,#dcb376 61%,#fff1bc 66%,#976c37 83%,#c59a5d);
+  --gilt:linear-gradient(176deg,#ffedb6,#eac17d 16%,#966830 41%,#52361f 55%,#c99856 87%,#ffe09b);
+  --steel:linear-gradient(175deg,#28394a 0%,#132537 48%,#081622 51%,#0a1b2a 84%,#142838);
+  --ice:linear-gradient(175deg,#d7fcff,#62dff8 24%,#478b9c 49%,#20607c 62%,#80ddff);
+  --hairline:linear-gradient(90deg,transparent,#bc965a80 19%,#f2ce8566 51%,#bc965a80 81%,transparent);
+}
+dialog {
+  --rim:36px;
+  --corner:calc(var(--rim) / 2);
+  clip-path:polygon(var(--corner) 0,calc(100% - var(--corner)) 0,100% var(--corner),
+    100% calc(100% - var(--corner)),calc(100% - var(--corner)) 100%,var(--corner) 100%,
+    0 calc(100% - var(--corner)),0 var(--corner));
+  border:0 solid;
+  border-image:url('/art/rim.svg') 36 / var(--rim) stretch;
+  background:
+    url('/art/crest.svg') center top / min(72%,245px) auto no-repeat,
+    radial-gradient(ellipse at 50% 0,#30517170,transparent 46%),
+    radial-gradient(ellipse at 5% 52%,#112c4454,transparent 50%),
+    linear-gradient(132deg,#101f2ef7,#050e19f7 55%,#0b1828fa);
+  box-shadow:inset 0 0 0 6px #0309188c,inset 0 -10px 35px #000713;
+  scrollbar-width:thin;
+  scrollbar-color:#917446 #091822;
+  color:#f5e9d1;
+}
+dialog::backdrop{background:#010712b8;backdrop-filter:blur(4px)}
+/* An inset clip rather than an outer outline keeps keyboard focus inside the cut. */
+:is(nav,dialog) button,#board-btn,.skill kbd,#setup .switch button {
+  --cut:7px;
+  --bevel:var(--gilt);
+  --fill:var(--steel);
+  --lip:1px;
+  --chamfer:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),
+    calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)),0 var(--cut));
+  isolation:isolate;
+  clip-path:var(--chamfer);
+  border:0;
+  background:var(--bevel);
+  color:#f4dcab;
+  text-shadow:0 1px 2px #020811;
+  box-shadow:none;
+}
+:is(nav button,dialog button,#board-btn,.skill kbd,#setup .switch button)::before {
+  content:"";
+  position:absolute;
+  inset:var(--lip);
+  z-index:-1;
+  clip-path:var(--chamfer);
+  background:var(--fill);
+  box-shadow:inset 0 0 0 1px #070e17,inset 0 2px #e6e3bd24,inset 0 -2px #030a11aa;
+}
+:is(nav button,dialog button,#board-btn,#setup .switch button):focus-visible {
+  --bevel:linear-gradient(#fff8d7,#91f8ff 28%,#30c4ff 70%,#e6feff);
+  --lip:2px;
+  outline:0;
+}
+nav button:not(.language-toggle),dialog .close {
+  --cut:28%;
+  --lip:1.5px;
+  --bevel:linear-gradient(140deg,#916638,#ffe7a5 23%,#896036 42%,#453421 64%,#f4cd80 88%,#714d2b);
+  --fill:radial-gradient(ellipse at 50% -24%,#3e5971,#122637 49%,#06111e 74%);
+}
+nav button:not(.language-toggle)::after,dialog .close::after {
+  content:"";position:absolute;inset:4px;
+  clip-path:inherit;z-index:-1;
+  background:linear-gradient(145deg,#7697ab61,transparent 47%,#ba905045);
+}
+nav button[aria-pressed=true]:not(.language-toggle){--bevel:var(--ice);color:#b9f6ff}
+nav button:not(.language-toggle):is(:hover,:focus-visible),dialog .close:is(:hover,:focus-visible) {
+  --bevel:var(--ice);--fill:linear-gradient(#225275,#0c2237);color:#efffff;
+}
+dialog .close{--cut:24%;top:1em;right:1em;width:32px;font:500 19px/1 "Segoe UI",sans-serif}
+dialog button.gold{
+  --cut:10px;
+  --bevel:var(--brass);
+  --fill:linear-gradient(112deg,transparent 22%,#ffffe575 36%,transparent 52%),
+    linear-gradient(#fff3b3,#efc47a 11%,#f8d396 46%,#e1ac59 50%,#d8a04b 89%,#f6da91);
+  --lip:3px;
+  color:#2e1909;
+  text-shadow:0 1px #fff5c0a8;
+}
+dialog button.gold::before{box-shadow:0 0 0 1px #583310,inset 0 0 0 1px #765022,inset 0 0 0 2px #ffeda988}
+:is(#reset-btn,#bind-reset,#return-btn):not(:disabled):is(:hover,:focus-visible){
+  --fill:linear-gradient(#5c2730,#2c1018);
+  --bevel:linear-gradient(#ffd290,#ce7560,#833b35);
+  color:#ffded2;
+}
+@media(max-width:500px),(max-height:500px){
+  dialog{--rim:26px}
+  dialog .close{top:12px;right:13px;width:27px;font-size:16px}
+}

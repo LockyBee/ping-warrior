@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="60" height="54" viewBox="0 0 60 54">
+  <defs>
+    <linearGradient id="metal" x2=".3" y2="1">
+      <stop stop-color="#fff1be"/><stop offset=".3" stop-color="#eeb65e"/><stop offset=".6" stop-color="#a56223"/>
+      <stop offset=".8" stop-color="#ffda86"/><stop offset="1" stop-color="#bc7326"/>
+    </linearGradient>
+    <g id="wing">
+      <path fill="url(#metal)" d="m1 13 15 5 5 12-12-6Zm5 13 14 5 3 7-11-5Zm8 10 9 3 3 6Z"/>
+      <path fill="#fff0af" d="m1 13 15 5v2ZM6 26l14 5v1Z"/>
+    </g>
+  </defs>
+  <use href="#wing"/><use href="#wing" transform="matrix(-1 0 0 1 60 0)"/>
+  <path fill="#081628" stroke="url(#metal)" stroke-width="2" d="m30 3 19 17-5 15-14 16-14-16-5-15Z"/>
+  <path fill="#26303b" stroke="#9f743c" d="m30 8 15 13-4 13-11 12-11-12-4-13Z"/>
+  <path fill="url(#metal)" stroke="#3a2214" d="m14 17 10 6 6-12 6 12 10-6-6 15H20Zm6 17h20l-2 3H22Z"/>
+  <path fill="#fff3bf" d="m14 17 10 6-2 4Zm16-6v13l-6-1Zm16 6-10 6 3 4Z"/>
+  <path fill="#663316" d="m30 21 4 5-4 5-4-5Z"/>
+  <path fill="#80f6ff" d="m30 23 2 3-2 3-2-3Z"/>
+</svg>

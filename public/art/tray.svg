@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="108" viewBox="0 0 200 108">
+  <!-- The end plates stay narrow as a second set of skills joins the rail. -->
+  <defs>
+    <linearGradient id="bronze" x2=".85" y2=".5">
+      <stop stop-color="#6f4227"/><stop offset=".24" stop-color="#ffdf91"/>
+      <stop offset=".45" stop-color="#a37640"/><stop offset=".55" stop-color="#5c3e29"/>
+      <stop offset=".86" stop-color="#bc8b46"/><stop offset="1" stop-color="#ffe6a8"/>
+    </linearGradient>
+    <linearGradient id="base" x2="0" y2="1">
+      <stop stop-color="#263f53"/><stop offset=".17" stop-color="#0c1c2d"/>
+      <stop offset=".76" stop-color="#040c17"/><stop offset="1" stop-color="#162433"/>
+    </linearGradient>
+    <linearGradient id="rail">
+      <stop stop-color="#ac7941"/><stop offset=".28" stop-color="#edd299"/>
+      <stop offset=".5" stop-color="#95652f"/><stop offset=".72" stop-color="#edd299"/>
+      <stop offset="1" stop-color="#ac7941"/>
+    </linearGradient>
+    <g id="wing">
+      <path fill="url(#bronze)" d="M0 0h23l14 7H25l-5 6 2 28-9-21Z"/>
+      <path fill="#fff3bf" d="m1 1 16 4 12 1L22 1Z"/>
+      <path fill="#5f4128" d="m3 3 16 7-5 7Z"/>
+      <path fill="url(#bronze)" d="M13 26 30 12l-4 15-3 27 3 27 9 16 4 6-17-10-10-39Z"/>
+      <path fill="#051525" d="m16 28 8-8-4 33 3 32-7-21-2-16Z"/>
+      <path fill="#deb577" d="m26 32 5-14 2 12-5 16Z"/>
+      <path fill="url(#bronze)" d="m7 53 12-18 13 18-13 18Z"/>
+      <path fill="#0d1620" d="m10 53 9-14 10 14-10 14Z"/>
+      <path fill="#227696" d="m12 53 7-10 7 10-7 10Z"/>
+      <path fill="#75edff" d="M12 53h7V43Zm7 0h7l-7 10Z"/>
+      <path fill="#efffff" d="m16 53 3-6 3 6-3 4Z"/>
+      <path fill="url(#bronze)" d="m13 82 19 12 11 13-18-9Z"/>
+      <path fill="#ffe2a1" d="m14 83 13 11 12 9-10-10Z"/>
+    </g>
+  </defs>
+  <path fill="#050b13" d="M7 3h186l-8 53-6 35-19 17H40L21 91l-6-35Z"/>
+  <path fill="url(#base)" d="M18 9h164l-9 78-15 15H42L27 87Z"/>
+  <path fill="url(#rail)" d="M12 3h176v3H12zM25 9h150v1H25zM32 101h136v1H32zM40 105h120v2H40z"/>
+  <path fill="#ffeebc" opacity=".7" d="M22 3h156v1H22zM42 105h116v1H42z"/>
+  <use href="#wing"/><use href="#wing" transform="translate(200) scale(-1 1)"/>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="30" viewBox="0 0 260 30">
+  <defs>
+    <linearGradient id="gold" x2="0" y2="1">
+      <stop stop-color="#f9e3aa"/><stop offset=".36" stop-color="#a16a30"/>
+      <stop offset=".5" stop-color="#ffeaad"/><stop offset=".84" stop-color="#986636"/><stop offset="1" stop-color="#eabd78"/>
+    </linearGradient>
+    <linearGradient id="line"><stop stop-color="#ad713d" stop-opacity="0"/><stop offset=".72" stop-color="#e4b46c"/><stop offset="1" stop-color="#ffebb0"/></linearGradient>
+    <linearGradient id="gem" x2=".3" y2="1"><stop stop-color="white"/><stop offset=".48" stop-color="#6cf8ff"/><stop offset="1" stop-color="#027bba"/></linearGradient>
+    <g id="blade">
+      <path fill="url(#line)" d="M0 5H123v3H78L45 7Z"/>
+      <path fill="url(#line)" d="M24 11h59l3-2 3 2h25l9 7-13-6H89l-3 2-3-2H55Z"/>
+      <path fill="#0a1927" stroke="url(#gold)" d="M63 5h67v20l-29-15H83Z"/>
+      <path fill="url(#gold)" d="M63 5h45l14 14-20-11H84Zm46 1h9l6 7Z"/>
+      <path fill="#f5cb82" d="m94 6 14 2 7 6Z"/>
+      <path fill="#f6df9f" d="m114 11-4 1-6-2Z"/>
+    </g>
+  </defs>
+  <use href="#blade"/><use href="#blade" transform="matrix(-1 0 0 1 260 0)"/>
+  <path fill="url(#gold)" d="m130 1 19 5-19 23-19-23Z"/>
+  <path fill="#37281e" d="m130 2 15 5-15 20-15-20Z"/>
+  <path fill="#102539" stroke="#cc9c54" d="m130 1 10 10-10 14-10-14Z"/>
+  <path fill="url(#gem)" d="m130 4 6 7-6 10-6-10Z"/>
+  <path fill="#047891" d="m130 4 6 7-6 2Z"/><path fill="#b5ffff" d="m124 11 6 2V4Z"/>
+  <path fill="#1482aa" d="m124 11 6 2v8Z"/>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+  <!-- Nine-slice metalwork. The 36px corner pieces do not stretch with the rails. -->
+  <defs>
+    <linearGradient id="rail">
+      <stop stop-color="#c39456"/><stop offset=".19" stop-color="#866134"/>
+      <stop offset=".46" stop-color="#d0b077"/><stop offset=".66" stop-color="#926e48"/>
+      <stop offset="1" stop-color="#c39456"/>
+    </linearGradient>
+    <linearGradient id="forge" x2=".76" y2=".75">
+      <stop stop-color="#81512e"/><stop offset=".27" stop-color="#ffecaa"/>
+      <stop offset=".48" stop-color="#bb8542"/><stop offset=".67" stop-color="#664220"/>
+      <stop offset=".89" stop-color="#daac61"/><stop offset="1" stop-color="#ffefb9"/>
+    </linearGradient>
+    <g id="edge">
+      <path fill="#0b101a" d="M36 0h48v5H36z"/>
+      <path fill="url(#rail)" d="M36 0h48v2H36z"/>
+      <path fill="url(#rail)" opacity=".65" d="M36 5h48v1H36z"/>
+    </g>
+    <g id="cap">
+      <path fill="#090e18" d="M0 18 18 0h18v5H21L5 21v15H0Z"/>
+      <path fill="url(#forge)" d="M0 18 18 0h18v2H19L2 19v17H0Z"/>
+      <path fill="#8f6a40" d="M5 21 21 5h15v1H22L6 22v14H5Z"/>
+      <path fill="url(#forge)" d="M1 34V19L19 1h15L23 4h-3L4 20v3Z"/>
+      <path fill="#ffe3a1" d="M1 19 19 1l-1 2L3 18Z"/>
+      <path fill="url(#forge)" d="M7 33V22L22 7h11l-12 4-10 10Z"/>
+      <path fill="#482f1d" d="m12 20 8-8-2 5Z"/>
+      <path fill="#f6d388" d="m10 16 6-6-1 5Z"/>
+      <path fill="#9d7541" d="m20 14 3-3 3 1-4 2-3 4-2 1Z"/>
+    </g>
+    <g id="side"><use href="#edge"/><use href="#cap"/></g>
+  </defs>
+  <use href="#side"/>
+  <use href="#side" transform="rotate(90 60 60)"/>
+  <use href="#side" transform="rotate(180 60 60)"/>
+  <use href="#side" transform="rotate(270 60 60)"/>
+</svg>

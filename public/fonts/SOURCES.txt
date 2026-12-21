@@ -1,0 +1,13 @@
+Cinzel Bold 2.000
+https://github.com/google/fonts/tree/main/ofl/cinzel
+Cinzel[wght].ttf  SHA256 f4d83d34d1f6c741193e4acf4b3dff9531e5a67b6aa65228d00a7db72a4e0f34
+License and copyright in cinzel-OFL.txt
+
+Noto Serif SC Bold 2.003
+https://github.com/google/fonts/tree/main/ofl/notoserifsc
+NotoSerifSC[wght].ttf  SHA256 050080d9255a86808f2945bffac582b31ef32bc36411ce29563b4961670c66f9
+License and copyright in noto-serif-sc-OFL.txt
+
+Both fonts are local WOFF2 builds at weight 700, made with fontTools 4.60.1.
+The Noto Serif SC subset includes the game's Han characters and CJK punctuation.
+The game uses system fallbacks for player names outside this subset.
