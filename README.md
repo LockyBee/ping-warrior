@@ -5,6 +5,10 @@
   <p><strong>A 45-second, zero-install 3D esports booth arena where <code>40ms → 520ms Packet Loss → 999ms Lag Spikes</code> are your ultimate score engine.</strong></p>
 
   <p>
+    <strong>English</strong> &nbsp;|&nbsp; <a href="./README.zh-CN.md">简体中文</a>
+  </p>
+
+  <p>
     <a href="https://lockybee.github.io/ping-warrior/"><strong>▶ Play Live on GitHub Pages</strong></a>
     &nbsp;·&nbsp;
     <a href="./AI_SHOWCASE.md"><strong>AI-Powered Workflow Showcase</strong></a>
