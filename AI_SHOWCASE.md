@@ -43,9 +43,9 @@ Instead of "one-shot vibe-coding" in a single chat window, we enforced **strict 
                                 ▼
 ┌─────────────────────────────────────────────────────────────────────┐
 │  4. JetBrains WebStorm + GitHub Actions CI                          │
-│     • TypeScript inspection on src/engine.ts & tests/, native       │
-│       WebStorm Vitest Test Runner tree (237/237), Git Diff review   │
-│       (shown in our demo video), and automated Pages deployment     │
+│     • TypeScript inlay type hints on src/engine.ts & tests/, Git    │
+│       Log commit/file inspection, Vitest run in built-in terminal   │
+│       (217 tests in demo clip; expanded to 237 in GitHub Actions)   │
 └─────────────────────────────────────────────────────────────────────┘
 ```
 
