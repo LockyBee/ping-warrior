@@ -72,7 +72,7 @@ Before submitting, we ran a read-only hostile audit using a separate model (**Co
 1. **AFK Leaderboard Pollution**: An idle player taking zero actions could still earn passive network-anomaly points (`2,470 pts`) and enter the Top 5 leaderboard. Fixed by requiring active player input before awarding anomaly points or recording leaderboard entries.
 2. **Booth Visitor Handover**: Added a 1-click **`Next player` / `换下一位`** button on the results screen to clear the previous visitor's callsign cleanly for the next person in line.
 3. **Third-Party License Compliance**: Bundled `public/THIRD_PARTY_LICENSES.txt` (full Three.js MIT License + OFL fonts + CC0 audio notices) directly into the static GitHub Pages build.
-4. **Honest Documentation**: Removed overstated offline/timing claims so every statement in `README.md`, `AI_SHOWCASE.md`, and our Devpost page is 100% verifiable in the public repository and demo video.
+4. **Honest Documentation**: Removed overstated offline/timing claims so our statements in `README.md`, `AI_SHOWCASE.md`, and our Devpost page align with our public repository, CI runs, and demo video.
 
 ---
 
