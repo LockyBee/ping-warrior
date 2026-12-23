@@ -40,7 +40,7 @@
 - **趁卡顿狂赚高分**：高延迟和丢包不是折磨，而是核心加分器！在延迟飙升期打出**回拉瞬移（Snapback）**、**贴边外突被拉回场内（Off the map）**、**隔空挥砍（Ghost slash）**、**半空凝滞剑气（Frozen wave）**与 **520–999 ms 极限预判弹反**，均可触发巨额网络异常奖励。
 - **100% 纯前端、零服务器成本**：纯 TypeScript + Three.js + 本地 WebAudio 合成战斗音效 + 本地内置 `Cinzel 700` / `Noto Serif SC 700` 复古雕版字体 + CC0 真管弦菜单配乐；页面加载完成后即使展台断网也能 ~60 FPS 持续运行。
 - **专为线下展台连续换人打造**：主菜单空闲 2 秒即启动真随机种子 AI 互打直到 KO；支持全屏模式、右上角 `EN / 中文` 一键热切换、开战前键位确认、防挂机污染榜单保护、结算页一键 **换下一位（Next Player）** 清空昵称、`高分榜 / 胜场榜` 本地双榜，以及一键保存 `1200×630` 24-bit 不透明 RGB 玩梗段位卡（9 大段位 × 4 句双语梗句）。
-- **确定性引擎与严格测试**：1 ms 固定步长确定性物理与网络模拟，在 **JetBrains WebStorm** 与 GitHub Actions CI 中通过 **9 套 Vitest 单测（220+ 项全绿）** 持续验证。完整多 Agent 与独立复审工程故事见 [`AI_SHOWCASE.md`](./AI_SHOWCASE.md)。
+- **确定性引擎与严格测试**：1 ms 固定步长确定性物理与网络模拟，通过 **9 套 Vitest 单测（GitHub Actions CI 现为 237 项全绿；早期 WebStorm 演示片段展示 217 项）** 持续验证。完整多 Agent 与独立复审证据见 [`AI_SHOWCASE.md`](./AI_SHOWCASE.md) 与 [`docs/qa-evidence/`](./docs/qa-evidence/)。
 
 ---
 

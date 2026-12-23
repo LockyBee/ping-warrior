@@ -96,4 +96,4 @@ Judges can directly inspect our real before/after QA artifacts committed in this
 ## 4. Key Takeaways
 1. **Separate Builder & Read-Only QA roles**: Prohibiting the QA reviewer from editing code prevented rubber-stamp testing and surfaced real defects (including AFK scoring and browser right-click traps).
 2. **Cross-model pre-submission audits pay off**: Bringing in a fresh, skeptical reviewer with zero shared context caught compliance and booth-flow gaps that our main loop missed.
-3. **Deterministic tests + visual inspection together**: Vitest guarantees 1 ms simulation and audio lifecycle invariants in ~2–3 seconds (in both JetBrains WebStorm and GitHub Actions CI), while real WebGL screenshot/video inspection catches every layout, typography, and UX flaw.
+3. **Deterministic tests + visual inspection together**: Vitest enforces 1 ms simulation and audio lifecycle invariants in ~2–3 seconds across JetBrains WebStorm and GitHub Actions CI, while real WebGL screenshot and video inspection surfaces layout, typography, and UX issues that unit tests miss.

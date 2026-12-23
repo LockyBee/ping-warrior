@@ -40,7 +40,7 @@
 - **Lag = Massive Points**: High ping and packet loss aren't a punishment — they're the scoring engine. Pull off *Snapbacks*, *Off-the-Map* rubber-band dashes, *Ghost Slashes*, *Frozen Waves*, and *520–999 ms Psychic Parries* for huge anomaly bonuses.
 - **Zero-Install, 100% Client-Side (`$0` Server Cost)**: Pure TypeScript + Three.js + local WebAudio + locally bundled `Cinzel 700` / `Noto Serif SC 700` fonts + CC0 orchestral lobby music. Once loaded in the browser, it keeps running smoothly at ~60 FPS with zero backend calls even if venue Wi-Fi drops.
 - **Built for Spectators & Continuous Booth Flow**: Unscripted fight-to-KO AI vs AI Attract Mode after 2 seconds idle, Fullscreen booth toggle, `EN / 中文` instant language switcher, pre-duel keybinding confirmation, AFK anti-pollution gating + 1-click **Next Player** handover, dual-tab `TOP SCORE / MOST WINS` local `localStorage` leaderboard, and 1-click `1200×630` 24-bit opaque RGB meme rank cards (36 bilingual quips across 9 tiers).
-- **Deterministic & Tested**: 1 ms fixed-step simulation verified by **9 Vitest suites (220+ tests)** verified in **JetBrains WebStorm** and GitHub Actions CI. See [`AI_SHOWCASE.md`](./AI_SHOWCASE.md) for the full multi-agent QA engineering story.
+- **Deterministic & Tested**: 1 ms fixed-step simulation verified by **9 Vitest suites (237 passing tests in GitHub Actions CI; 217 shown in the earlier JetBrains WebStorm demo clip)**. See [`AI_SHOWCASE.md`](./AI_SHOWCASE.md) and [`docs/qa-evidence/`](./docs/qa-evidence/) for the full multi-agent QA engineering story.
 
 ---
 
