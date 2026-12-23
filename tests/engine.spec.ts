@@ -35,6 +35,24 @@ describe('Ring duel • deterministic network', () => {
     expect(s.p2.z).toBe(-s.p1.z)
     expect(input(s, 'p1', 'parry').packets).toHaveLength(0)
   })
+  it('counts only accepted input, even if the first command is lost in transit', () => {
+    let s = fixedPing(999)
+    s = input(s, 'p1', 'move', NaN, 0)
+    s = input(s, 'p1', 'move', s.p1.x, s.p1.z)
+    s = input(s, 'p1', 'steer', 0, 0)
+    s.p1.cooldown.parry = 2000
+    s = input(s, 'p1', 'parry')
+    expect(s.p1.hasPlayerInput).toBe(false)
+    expect(input(s, 'p1', 'move', 0, 0).p1.hasPlayerInput).toBe(true)
+    expect(s.p1.hasPlayerInput).toBe(false)
+    const lossy = fixedPing(999)
+    lossy.rngState = 7
+    const sent = input(lossy, 'p2', 'ranged')
+    expect(sent.packets[0].dropped).toBe(true)
+    expect(sent.p2.hasPlayerInput).toBe(true)
+    expect(sent.p1.hasPlayerInput).toBe(false)
+    expect(step(startGame(7), 5000).p2.hasPlayerInput).toBe(false)
+  })
   it('moves freely in x and z after delivery without mutating the input', () => {
     const a = match(), p = input(a, 'p1', 'move', .1, -1)
     const b = step(p, p.packets[0].latencyMs)
@@ -413,7 +431,7 @@ describe('Visible network corrections', () => {
     expect(before.p1.points.outside).toBe(0)
   })
   it('awards bigger, visible corrections more, without farming on consecutive ticks', () => {
-    const s = match()
+    const s = step(input(match(), 'p1', 'steer', 1, 0), 1)
     const jump = (distance: number) => {
       const before = beforeSync(s, true)
       before.p1 = offset(s.p1, 0, distance)
@@ -467,9 +485,21 @@ describe('Network chaos scoring and scoreboard events', () => {
     expect(step(sync, 1).events).toEqual([])
     expect(b.p1.points.twin).toBe(0)
   })
+  it('shows both corrections but only awards the active side of a twin blink', () => {
+    const s = input(match(), 'p1', 'steer', 1, 0)
+    const before = beforeSync(s, true)
+    s.p1.x += 2
+    s.p2.x -= 2
+    reconcile(s, before, true)
+    expect(s.p1.correction).not.toBeNull()
+    expect(s.p2.correction).not.toBeNull()
+    expect(s.events.filter(e => e.type === 'bonus')).toMatchObject([{ owner: 'p1', bonus: 'twin', value: 1550 }])
+    expect(breakdown(s.p2).chaos).toBe(0)
+    expect(breakdown(input(s, 'p2', 'melee').p2).chaos).toBe(0)
+  })
   it('keeps hidden opponents out of twin blinks and ghost slashes', () => {
     for (const [visibleBefore, visibleAfter] of [[false, true], [true, false]]) {
-      const s = match()
+      const s = input(input(match(), 'p1', 'steer', 1, 0), 'p2', 'steer', -1, 0)
       const before = beforeSync(s, visibleBefore)
       s.p1.x += 2
       s.p2.x -= 2

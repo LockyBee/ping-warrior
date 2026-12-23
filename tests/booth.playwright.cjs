@@ -2,7 +2,7 @@
 const assert = require('node:assert/strict')
 const fs = require('node:fs')
 const path = require('node:path')
-const { checkInput } = require('./input.playwright.cjs')
+const { checkInput, checkHandoff } = require('./input.playwright.cjs')
 const { checkAudio } = require('./audio.playwright.cjs')
 
 async function checkCards(page, out) {
@@ -191,11 +191,12 @@ async function checkBooth(page, out) {
   await page.evaluate(async () => {
     const entries = performance.getEntriesByType('resource')
     const loaded = name => import(entries.find(m => new URL(m.name).pathname === '/src/' + name + '.ts').name)
-    const { startGame } = await loaded('engine')
+    const { startGame, queueInput } = await loaded('engine')
     const { showResults } = await loaded('results')
     const { booth } = await loaded('lobby')
     window.finishMatch = (mode, winner) => {
-      const s = startGame(71, mode)
+      let s = queueInput(startGame(71, mode), 'p1', 'parry')
+      if (mode === '2p') s = queueInput(s, 'p2', 'parry')
       Object.assign(s, { status: 'ended', winner, winReason: winner === 'draw' ? 'timeout' : 'ko', elapsedMs: 45000 })
       s.p1.score = winner === 'draw' ? 500 : 6500
       s.p2.score = 500
@@ -340,7 +341,7 @@ async function checkBindings(page, out) {
   console.log('Pre-duel EN/ZH × 3 controls × 5 sizes, capture, confirm, cancel, Esc, close and settings passed')
 }
 
-module.exports = { checkCards, checkBooth, checkInput, checkBindings, checkAudio }
+module.exports = { checkCards, checkBooth, checkInput, checkHandoff, checkBindings, checkAudio }
 
 if (require.main === module) {
   const { chromium } = require(require.resolve('@playwright/test', { paths: [__dirname, path.resolve(__dirname, '../../../apps/studio')] }))
@@ -350,7 +351,7 @@ if (require.main === module) {
     fs.mkdirSync(out, { recursive: true })
     const errors = []
     try {
-      for (const check of [checkCards, checkBooth, checkInput, checkBindings, checkAudio]) {
+      for (const check of [checkCards, checkBooth, checkInput, checkHandoff, checkBindings, checkAudio]) {
         if (process.argv[2] && process.argv[2] !== check.name) continue
         const page = await browser.newPage({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 })
         page.on('pageerror', e => errors.push(e.message))

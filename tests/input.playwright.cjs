@@ -3,8 +3,8 @@
 const assert = require('node:assert/strict')
 const path = require('node:path')
 
-async function installGameClock(page, seed = 10) {
-  await page.addInitScript(seed => {
+async function installGameClock(page, seed = 10, limit = 0) {
+  await page.addInitScript(({ seed, limit }) => {
     let time = 100, count = 0
     const frames = new Map()
     Object.defineProperty(performance, 'now', { value: () => time })
@@ -20,16 +20,29 @@ async function installGameClock(page, seed = 10) {
         for (const fn of current) fn(time)
       } while (ms > 0)
     }
-    localStorage.setItem('ping999_max_ping_ms', '0')
+    localStorage.setItem('ping999_max_ping_ms', String(limit))
     const random = crypto.getRandomValues.bind(crypto)
     window.nextSeed = seed
     crypto.getRandomValues = a => {
       if (a instanceof Uint32Array && a.length === 1) { a[0] = window.nextSeed; return a }
       return random(a)
     }
-  }, seed)
+  }, { seed, limit })
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.reload({ waitUntil: 'networkidle' })
+}
+
+async function center(page, selector) {
+  const b = await page.locator(selector).boundingBox()
+  assert(b, selector)
+  return [b.x + b.width / 2, b.y + b.height / 2]
+}
+
+// The simulated duel can submit dozens of WebGL frames in a single task.
+// Allow software Chromium to drain that queue before polling the real 350 ms guard.
+async function waitForResults(page) {
+  await page.waitForFunction(() => document.querySelector('#result[open]:not(.settling)') !== null,
+    null, { polling: 20, timeout: 20000 })
 }
 
 async function checkInput(page, out) {
@@ -64,11 +77,7 @@ async function checkInput(page, out) {
 
   const tick = ms => page.evaluate(ms => window.advance(ms), ms)
   const read = () => page.evaluate(() => window.duel)
-  const position = async selector => {
-    const b = await page.locator(selector).boundingBox()
-    assert(b, selector)
-    return [b.x + b.width / 2, b.y + b.height / 2]
-  }
+  const position = selector => center(page, selector)
   const click = async selector => page.mouse.click(...await position(selector))
   const right = async (selector, expected = true) => {
     const before = (await read()).menus.length
@@ -238,7 +247,7 @@ async function checkInput(page, out) {
     const dialog = document.querySelector('#result')
     for (let i = 0; i < 200 && !dialog.open; i++) window.advance(250)
     if (!dialog.open) throw Error('The duel did not finish')
-    return ['restart-btn', 'menu-btn', 'result-close'].every(id => {
+    return ['restart-btn', 'next-player-btn', 'menu-btn', 'result-close'].every(id => {
       const button = document.getElementById(id)
       const rect = button.getBoundingClientRect()
       return !button.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2))
@@ -247,8 +256,8 @@ async function checkInput(page, out) {
   assert.equal(guarded, true)
   await page.mouse.up({ button: 'right' })
   const ended = await countMoves()
-  await page.waitForFunction(() => !document.querySelector('#result.settling'), {}, { polling: 20, timeout: 2500 })
-  for (const selector of ['#rank-card', '#menu-btn', '#restart-btn', '#share-card-btn']) await right(selector)
+  await waitForResults(page)
+  for (const selector of ['#rank-card', '#menu-btn', '#next-player-btn', '#restart-btn', '#share-card-btn']) await right(selector)
   assert.equal(await page.locator('#result').isVisible(), true)
   assert.equal(await countMoves(), ended)
   await click('#restart-btn')
@@ -257,6 +266,7 @@ async function checkInput(page, out) {
   assert.equal(await page.locator('#keybinds').isVisible(), false)
   assert.equal(await page.locator('#app.playing').count(), 1)
   assert.equal((await read()).frame.stage, 50)
+  assert.equal(await page.textContent('#hud-p1-name'), 'Nova星')
   await page.keyboard.press('Escape')
   await click('#return-btn')
   await tick(2100)
@@ -268,4 +278,83 @@ async function checkInput(page, out) {
   assert.equal(await page.locator('#app.playing:not(.attracting)').count(), 1)
   console.log('Results navigation guard, result right clicks, rematch and Start from demo passed')
 }
-module.exports = { checkInput, installGameClock }
+
+async function checkHandoff(page, out) {
+  // Seed 15 used to give the idle player 5,080 points from two corrections.
+  await installGameClock(page, 15, 999)
+  const click = async selector => page.mouse.click(...await center(page, selector))
+  const boards = () => page.evaluate(() => ['scores', 'wins'].map(k => localStorage.getItem('ping999_ring_' + k + '_v1')))
+  const start = async () => {
+    await click('#start-btn')
+    await click('#bind-save')
+    assert.equal(await page.locator('#app.playing').count(), 1)
+  }
+  const finish = async () => {
+    await page.evaluate(() => {
+      const result = document.querySelector('#result')
+      for (let i = 0; i < 200 && !result.open; i++) window.advance(250)
+      if (!result.open) throw Error('The duel did not finish')
+    })
+    await waitForResults(page)
+  }
+  await click('#nick-p1')
+  await page.keyboard.type('Nova')
+  await start()
+  await page.mouse.move(300, 200)
+  await finish()
+  assert.match(await page.textContent('#end-title'), /AI.*KO/)
+  const score = await page.locator('#totals span').allTextContents()
+  assert.deepEqual([score[4], score[19]], ['0', '0'])
+  assert.deepEqual(await boards(), [null, null])
+  assert.match(await page.textContent('#local-title'), /Sample/)
+  assert.equal(await page.locator('#leaderboard-list li').count(), 5)
+  await page.screenshot({ path: path.join(out, 'warrior-idle-ko.png') })
+  await click('#menu-btn')
+  assert.equal(await page.inputValue('#nick-p1'), 'Nova')
+  assert.equal(await page.textContent('#king'), 'Skywire')
+
+  // Record a real two-player win before handing both seats to the next visitors.
+  await click('#mode-2p-btn')
+  await click('#nick-p2')
+  await page.keyboard.type('Orion')
+  await start()
+  await page.keyboard.press('Comma')
+  await page.evaluate(() => window.advance(1500))
+  await page.keyboard.down('j')
+  await finish()
+  await page.keyboard.up('j')
+  const saved = await boards()
+  assert.deepEqual(JSON.parse(saved[0]).map(row => row.callsign).sort(), ['Nova', 'Orion'])
+  assert.equal(JSON.parse(saved[1]).find(row => row.callsign === 'Nova').wins, 1)
+  for (const locale of ['en', 'zh']) {
+    if (locale === 'zh') await click('#result-lang-btn')
+    assert.equal(await page.textContent('#next-player-btn'), locale === 'zh' ? '换下一位' : 'Next player')
+    await page.mouse.move(0, 0)
+    await page.screenshot({ path: path.join(out, 'warrior-' + locale + '-next-player.png') })
+    for (const [width, height] of [[960,640], [480,820], [390,844], [320,580], [1280,800]]) {
+      await page.setViewportSize({ width, height })
+      const fits = await page.evaluate(() => {
+        const bar = document.querySelector('#result .actions')
+        return [bar, ...bar.children].every(el => el.scrollWidth <= el.clientWidth + 1 && el.scrollHeight <= el.clientHeight + 1)
+      })
+      assert(fits, locale + ' result controls at ' + width)
+    }
+  }
+  await click('#next-player-btn')
+  assert.equal(await page.locator('dialog[open], #app.playing').count(), 0)
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'nick-p1')
+  for (const id of ['p1', 'p2']) {
+    assert.equal(await page.inputValue('#nick-' + id), '')
+    assert.equal(await page.getAttribute('#nick-' + id, 'placeholder'), id.toUpperCase())
+    assert.equal(await page.textContent('#hud-' + id + '-name'), id.toUpperCase())
+  }
+  assert.equal(await page.evaluate(() => localStorage.getItem('ping999_names_v1')), null)
+  assert.deepEqual(await boards(), saved)
+  await page.reload({ waitUntil: 'networkidle' })
+  assert.equal(await page.inputValue('#nick-p1'), '')
+  assert.equal(await page.inputValue('#nick-p2'), '')
+  assert.deepEqual(await boards(), saved)
+  console.log('Idle solo KO, samples, Main menu, EN/ZH Next player, both leaderboards and reload passed')
+}
+
+module.exports = { checkInput, checkHandoff, installGameClock }

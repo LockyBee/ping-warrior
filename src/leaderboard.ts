@@ -99,6 +99,13 @@ export class Booth {
     return write(NAME_KEY, this.names)
   }
 
+  clearNames() {
+    // The scene and the results card keep references to this object.
+    for (const id of PLAYERS) this.names[id] = id.toUpperCase()
+    try { localStorage.removeItem(NAME_KEY); return true }
+    catch { return false }
+  }
+
   private save() {
     this.samples = false
     const scoresSaved = write(STORAGE_KEY, this.scores)
@@ -115,11 +122,13 @@ export class Booth {
 
   record(s: GameState, names: Names) {
     if (s.exhibition || s.status !== 'ended') return
-    this.reloadScores()
     this.latest.clear()
+    const entrants = PLAYERS.filter(id => (id === 'p1' || s.mode === '2p') && s[id].hasPlayerInput)
+    // Even an empty save would permanently replace the sample standings.
+    if (!entrants.length) return
+    this.reloadScores()
     const createdAt = Date.now()
-    for (const id of PLAYERS) {
-      if (id === 'p2' && s.mode === '1p') continue
+    for (const id of entrants) {
       const entry = {
         callsign: callsign(names[id], id), score: s[id].score, maxPingParried: s[id].maxPingParried,
         rank: computeRank(s, id), createdAt,

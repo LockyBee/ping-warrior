@@ -42,6 +42,9 @@ export function tally(f: FighterState) {
 
 export function award(s: GameState, f: FighterState, key: Bonus | 'combat', points: number) {
   if (s.exhibition) return
+  // Knockback can produce a real correction on an unattended seat. Keep the
+  // visual correction, but grant neither points nor a bonus announcement.
+  if (!f.ai && !f.hasPlayerInput && key in CHAOS_NAMES) return
   f.points = { ...f.points, [key]: f.points[key] + points }
   tally(f)
   if (key !== 'combat') {

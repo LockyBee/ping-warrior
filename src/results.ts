@@ -23,7 +23,7 @@ let fontsReady = false
 // switch must never measure a fallback face and download it as the final card.
 async function prepareCardFonts() {
   await Promise.allSettled([
-    document.fonts.load('700 32px "Cinzel"', 'PING 999'),
+    document.fonts.load('700 32px "Cinzel"', 'PING WARRIOR'),
     document.fonts.load('700 32px "Noto Serif SC"', '预判之神'),
   ])
   await document.fonts.ready
@@ -120,7 +120,8 @@ export function showResults(s: GameState) {
 // Changing the language or player must never insert the same duel twice.
 export function refreshResults() {
   const s = current
-  el('local-title').textContent = booth.sessionOnly ? t('Top 5 · Session', '本次会话 TOP 5') : t('Booth Top 5', '展台 TOP 5')
+  el('local-title').textContent = booth.samples ? t('Top 5 · Sample', '展台 TOP 5 · 示例')
+    : booth.sessionOnly ? t('Top 5 · Session', '本次会话 TOP 5') : t('Booth Top 5', '展台 TOP 5')
   status.textContent = ''
   el('card-tabs').hidden = s.mode === '1p'
   displayWinner()

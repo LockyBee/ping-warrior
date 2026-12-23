@@ -2,6 +2,7 @@
   "name": "ping-warrior",
   "version": "1.0.0",
   "private": true,
+  "packageManager": "pnpm@10.34.10",
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 4180 --strictPort",

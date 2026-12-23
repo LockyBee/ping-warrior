@@ -39,6 +39,12 @@ export function populateBoard(list: HTMLElement, results = false) {
     : t('Finish a duel to set the first score.', '完成一场对决，留下首条成绩。')
 }
 
+export function clearNicknames() {
+  const cleared = booth.clearNames()
+  for (const id of PLAYERS) names[id].value = ''
+  if (!cleared) announce(t('Nicknames cleared for this session only', '仅清除了本次会话的昵称'))
+}
+
 export function refreshLobby(mode: GameMode) {
   const top = booth.top[0]
   el('king').textContent = top?.callsign ?? t('Unclaimed', '虚位以待')
@@ -63,7 +69,7 @@ function refreshBoard() {
   panel.scrollTop = 0
   populateBoard(el('menu-leaders'))
   el('board-scope').textContent = booth.samples ? t('Sample', '示例记录') : booth.sessionOnly ? t('This session', '本次会话') : t('This browser', '当前浏览器')
-  el('board-note').textContent = booth.samples ? t('Replaced after the first duel.', '首局结束后换成真实成绩。')
+  el('board-note').textContent = booth.samples ? t('Only active players make the board.', '仅有操作的玩家上榜。')
     : activeTab === winsTab ? t('Ties go to the higher personal best.', '同胜场按个人历史最高分排名。')
       : t('Highest single-duel scores', '单局最高得分')
   el<HTMLButtonElement>('reset-btn').disabled = !booth.top.length && !booth.mostWins.length

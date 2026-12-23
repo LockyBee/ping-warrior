@@ -77,6 +77,7 @@
 #entrants label{display:flex;align-items:center;gap:.53em}
 #entrants span{color:var(--blue);font:800 .86em/1 system-ui;letter-spacing:.06em}
 #entrants label+label span{color:var(--red)}
+#entrants label:has(:placeholder-shown) span{background:currentColor;clip-path:polygon(50% 5%,75% 50%,50% 95%,25% 50%)}
 .ready:not(.two) #entrants label+label{display:none}
 #entrants input{width:8em;min-width:0;height:calc(var(--unit) - 3px);font-weight:600;padding:0 .7em;color:#f0f6fb;
   background:linear-gradient(#020810,#08131e);border:1px solid #38404b;border-bottom-color:#c8a86c;

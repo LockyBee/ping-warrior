@@ -38,22 +38,22 @@
 ## Why PING WARRIOR for Live Esports Booths?
 
 - **Lag = Massive Points**: High ping and packet loss aren't a punishment — they're the scoring engine. Pull off *Snapbacks*, *Off-the-Map* rubber-band dashes, *Ghost Slashes*, *Frozen Waves*, and *520–999 ms Psychic Parries* for huge anomaly bonuses.
-- **Zero-Install, 100% Client-Side (`$0` Server Cost)**: Pure TypeScript + Three.js + local WebAudio + bundled offline `Cinzel 700` / `Noto Serif SC 700` fonts + CC0 orchestral lobby music. Runs smoothly at ~60 FPS even on offline convention Wi-Fi.
-- **Built for Spectators**: Unscripted fight-to-KO AI vs AI Attract Mode after 2 seconds idle, Fullscreen booth toggle, `EN / 中文` instant language switcher, pre-duel keybinding confirmation, dual-tab `TOP SCORE / MOST WINS` local `localStorage` leaderboard, and 1-click `1200×630` 24-bit opaque RGB meme rank cards (36 bilingual quips across 9 tiers).
-- **Deterministic & Tested**: 1 ms fixed-step simulation verified by **9 Vitest suites (217 tests)** developed and tested in **JetBrains WebStorm**. See [`AI_SHOWCASE.md`](./AI_SHOWCASE.md) for the full multi-agent + WebStorm engineering story.
+- **Zero-Install, 100% Client-Side (`$0` Server Cost)**: Pure TypeScript + Three.js + local WebAudio + locally bundled `Cinzel 700` / `Noto Serif SC 700` fonts + CC0 orchestral lobby music. Once loaded in the browser, it keeps running smoothly at ~60 FPS with zero backend calls even if venue Wi-Fi drops.
+- **Built for Spectators & Continuous Booth Flow**: Unscripted fight-to-KO AI vs AI Attract Mode after 2 seconds idle, Fullscreen booth toggle, `EN / 中文` instant language switcher, pre-duel keybinding confirmation, AFK anti-pollution gating + 1-click **Next Player** handover, dual-tab `TOP SCORE / MOST WINS` local `localStorage` leaderboard, and 1-click `1200×630` 24-bit opaque RGB meme rank cards (36 bilingual quips across 9 tiers).
+- **Deterministic & Tested**: 1 ms fixed-step simulation verified by **9 Vitest suites (220+ tests)** verified in **JetBrains WebStorm** and GitHub Actions CI. See [`AI_SHOWCASE.md`](./AI_SHOWCASE.md) for the full multi-agent QA engineering story.
 
 ---
 
 ## Run Locally
 
-Use a desktop browser with WebGL 2. The Vite server listens on [127.0.0.1:4180](http://127.0.0.1:4180/).
+Use a desktop browser with WebGL 2 and **Node.js 20+** with **`pnpm@10.34.10`** (`corepack enable`). The Vite server listens on [127.0.0.1:4180](http://127.0.0.1:4180/).
 
 ```sh
-pnpm install --ignore-workspace
+pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-- `pnpm test` — Run all **217 deterministic simulation, audio, bilingual & UI tests** (9 Vitest suites).
+- `pnpm test` — Run all **224 deterministic simulation, audio, bilingual & UI tests** (9 Vitest suites).
 - `pnpm build` — Type-check with `tsc --noEmit` and build the static bundle in `dist/`.
 - `pnpm preview` — Serve the production `dist/` bundle locally (stop `pnpm dev` first).
 
@@ -107,3 +107,4 @@ Knock out your opponent to win immediately (+`2,000` KO bonus), even if behind o
   - Original 3D arena, characters, UI, and glitched `PING WARRIOR` emblem — see [`ART.md`](./ART.md).
   - Offline bundled fonts: `Cinzel 700` & `Noto Serif SC 700` subset (SIL OFL 1.1).
   - Lobby theme: *Epic Boss Battle* by Juhani Junkala ([OpenGameArt](https://opengameart.org/content/boss-battle-music), **CC0 1.0 Public Domain**) — see [`public/audio/CREDITS.txt`](./public/audio/CREDITS.txt). Combat & glitch SFX are synthesized locally with Web Audio.
+  - Full third-party open-source licenses (including **Three.js MIT License**) are bundled and published at [`public/THIRD_PARTY_LICENSES.txt`](./public/THIRD_PARTY_LICENSES.txt).

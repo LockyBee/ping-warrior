@@ -38,9 +38,9 @@
 ## 为什么专为线下电竞展台打造？
 
 - **趁卡顿狂赚高分**：高延迟和丢包不是折磨，而是核心加分器！在延迟飙升期打出**回拉瞬移（Snapback）**、**贴边外突被拉回场内（Off the map）**、**隔空挥砍（Ghost slash）**、**半空凝滞剑气（Frozen wave）**与 **520–999 ms 极限预判弹反**，均可触发巨额网络异常奖励。
-- **100% 纯前端、零服务器成本、断网可玩**：纯 TypeScript + Three.js + 本地 WebAudio 合成战斗音效 + 内置离线 `Cinzel 700` / `Noto Serif SC 700` 复古雕版字体 + CC0 真管弦菜单配乐，在展台无 Wi-Fi 环境下依然 ~60 FPS 丝滑运行。
-- **围观与节目效果拉满**：主菜单空闲 2 秒即启动真随机种子 AI 互打直到 KO；支持全屏模式、右上角 `EN / 中文` 一键热切换、开战前键位确认、`高分榜 / 胜场榜` 本地双榜，以及一键保存 `1200×630` 24-bit 不透明 RGB 玩梗段位卡（9 大段位 × 4 句双语梗句）。
-- **确定性引擎与严格测试**：1 ms 固定步长确定性物理与网络模拟，在 **JetBrains WebStorm** 中配合 **9 套 Vitest 单测（217 项全绿）** 持续验证。完整人机协作工程故事见 [`AI_SHOWCASE.md`](./AI_SHOWCASE.md)。
+- **100% 纯前端、零服务器成本**：纯 TypeScript + Three.js + 本地 WebAudio 合成战斗音效 + 本地内置 `Cinzel 700` / `Noto Serif SC 700` 复古雕版字体 + CC0 真管弦菜单配乐；页面加载完成后即使展台断网也能 ~60 FPS 持续运行。
+- **专为线下展台连续换人打造**：主菜单空闲 2 秒即启动真随机种子 AI 互打直到 KO；支持全屏模式、右上角 `EN / 中文` 一键热切换、开战前键位确认、防挂机污染榜单保护、结算页一键 **换下一位（Next Player）** 清空昵称、`高分榜 / 胜场榜` 本地双榜，以及一键保存 `1200×630` 24-bit 不透明 RGB 玩梗段位卡（9 大段位 × 4 句双语梗句）。
+- **确定性引擎与严格测试**：1 ms 固定步长确定性物理与网络模拟，在 **JetBrains WebStorm** 与 GitHub Actions CI 中通过 **9 套 Vitest 单测（220+ 项全绿）** 持续验证。完整多 Agent 与独立复审工程故事见 [`AI_SHOWCASE.md`](./AI_SHOWCASE.md)。
 
 ---
 
@@ -49,11 +49,11 @@
 需要支持 WebGL 2 的桌面端浏览器。本地开发服务器监听 [127.0.0.1:4180](http://127.0.0.1:4180/)：
 
 ```sh
-pnpm install --ignore-workspace
+pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-- `pnpm test` — 运行全部 **217 项确定性仿真、音频、双语与 UI 测试**（9 个 Vitest 套件）。
+- `pnpm test` — 运行全部 **224 项确定性仿真、音频、双语与 UI 测试**（9 个 Vitest 套件）。
 - `pnpm build` — 执行 `tsc --noEmit` 类型检查并将静态站点打包至 `dist/`。
 - `pnpm preview` — 本地预览 `dist/` 生产包（运行前请先停止 `pnpm dev`）。
 
@@ -107,3 +107,4 @@ pnpm dev
   - 3D 竞技场、角色模型、切角锻金 UI 与故障重影 `PING WARRIOR` Logo 均为本项目原创，详见 [`ART.md`](./ART.md)。
   - 离线内置字体：`Cinzel 700` 与 `Noto Serif SC 700` 中文子集（SIL OFL 1.1 协议）。
   - 主菜单配乐：Juhani Junkala《*Epic Boss Battle*》（[OpenGameArt](https://opengameart.org/content/boss-battle-music)，**CC0 1.0 公有领域**），详见 [`public/audio/CREDITS.txt`](./public/audio/CREDITS.txt)；战斗与故障音效全部由本地 Web Audio 实时合成。
+  - 完整第三方开源协议声明（含 **Three.js MIT License**）随静态站点一同发布于 [`public/THIRD_PARTY_LICENSES.txt`](./public/THIRD_PARTY_LICENSES.txt)。

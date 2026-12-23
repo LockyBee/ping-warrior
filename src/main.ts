@@ -2,7 +2,7 @@ import './style.css'
 import './highlights.css'
 import './lobby.css'
 import { AttractDuel, IDLE_MS, INTERMISSION_MS } from './attract'
-import { board, booth, connection, initLobby, refreshLobby } from './lobby'
+import { board, booth, clearNicknames, connection, initLobby, refreshLobby } from './lobby'
 import { synthAudio } from './audio'
 import { createInitialState, queueInput, startGame, stepGame } from './engine'
 import { beginAim, mouseAim, pointerMotion, stick, updateAim, type Aim, type Cursor } from './controls'
@@ -301,6 +301,11 @@ function refreshHelp() {
 el('start-btn').onclick = () => openBindings('start')
 el('restart-btn').onclick = begin
 el('menu-btn').onclick = () => menu()
+el('next-player-btn').onclick = () => {
+  clearNicknames()
+  menu()
+  el('nick-p1').focus({ preventScroll: true })
+}
 el('mode-1p-btn').onclick = () => { menu('1p'); el('mode-1p-btn').blur() }
 el('mode-2p-btn').onclick = () => { menu('2p'); el('mode-2p-btn').blur() }
 el('scheme').onclick = () => {

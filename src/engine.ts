@@ -35,7 +35,7 @@ function networkSegment(seed: number, limit: number, startSample = 0) {
 function fighter(id: PlayerId): FighterState {
   const blue = id === 'p1'
   return {
-    id, ...field(blue ? -3.9 : 3.9), angle: AXIS + (blue ? 0 : Math.PI),
+    id, hasPlayerInput: false, ...field(blue ? -3.9 : 3.9), angle: AXIS + (blue ? 0 : Math.PI),
     target: null, steer: zero(), lastMoveId: 0, walking: false, distance: 0,
     vx: 0, vz: 0, correction: null, longestJump: 0, edgeRun: null,
     hp: MAX_HP, score: START_SCORE, points: blankPoints(), lastSkillGlitchMs: -Infinity,
@@ -104,20 +104,24 @@ function send(s: GameState, owner: PlayerId, kind: ActionKind, target?: Vec2, di
   const now = s.networkMs
   const executeAtMs = now + Math.ceil(latencyMs / 2)
   const steer = kind === 'steer'
-  if ((kind === 'move' || steer) && !target) return
-  if (kind !== 'move' && kind !== 'steer') {
+  let aim = target
+  if (kind === 'move' || steer) {
+    if (!target) return
+    // A stop packet (including an automatic release on pause) is not participation.
+    aim = steer ? target : playable(target)
+    if (!f.ai) f.hasPlayerInput ||= steer ? moving(aim) : dist(f, aim) > .0001
+    if (steer && moving(target)) aim = fromAngle(Math.atan2(target.z, target.x))
+  } else {
     // Avoid reporting a sent skill when the server would discard it on cooldown.
     if (f.cooldown[kind] > executeAtMs + bufferMs || f.buffer?.kind === kind) return
     if (s.packets.some(p => p.owner === owner && p.kind === kind && !p.executed &&
       now - p.sentAtMs < COOLDOWN[kind] - bufferMs)) return
+    if (!f.ai) f.hasPlayerInput = true
   }
   // A lost release would make a fighter run forever. Send stops reliably, still delayed.
   const loss = clamp((latencyMs - 400) / 2500, 0, .12)
   const dropped = !(steer && target && !moving(target)) && !f.lastLost && random(s) < loss
   f.lastLost = dropped
-  let aim = target
-  if (target && kind === 'move') aim = playable(target)
-  if (target && steer && moving(target)) aim = fromAngle(Math.atan2(target.z, target.x))
   const p: CommandPacket = {
     id: s.nextId++, owner, kind, point: aim, direction: direction && point(direction),
     sentAtMs: now, latencyMs, executeAtMs, dropped, executed: false,

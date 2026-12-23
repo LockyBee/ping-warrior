@@ -52,7 +52,7 @@
 }
 
 /* Match report. Keep the actual share canvas and its aspect ratio untouched. */
-#result.settling :is(#result-close,#menu-btn,#restart-btn){pointer-events:none}
+#result.settling :is(#result-close,.actions button){pointer-events:none}
 #result{
   --spacing:clamp(12px,1.95vh,22px);
   width:min(1120px,95vw,153vh);
@@ -124,7 +124,8 @@
 #end-moments div+div b{color:var(--red)}
 #result .actions{margin-top:var(--spacing);padding-top:var(--spacing);align-items:stretch}
 #result .actions button{font-size:clamp(13px,1.13vw,17px);padding:.92em 1.65em}
-#result #menu-btn{--cut:10px;--bevel:var(--brass);margin-right:auto;color:#f1d59f;min-width:9em}
+#result :is(#menu-btn,#next-player-btn){--cut:10px;--bevel:var(--brass);color:#f1d59f;min-width:9em}
+#result #menu-btn{margin-right:auto}
 #result #restart-btn{--cut:13px;min-width:12em;letter-spacing:.11em}
 @media(max-width:1050px),(max-height:650px){
   #result .record button{padding:8px 10px}
@@ -148,8 +149,9 @@
 }
 @media(max-width:460px){
   #result .result-head{padding-top:8px}
-  #result #menu-btn,#result #restart-btn{min-width:0}
-  #result .actions button{flex:1}
+  #result .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  #result :is(#menu-btn,#next-player-btn,#restart-btn){min-width:0;margin:0;padding-inline:4px}
+  #result #restart-btn{grid-column:1/-1}
   #totals span:nth-last-child(-n+3){font-size:1.16em}
   #card-name{margin:0}
 }

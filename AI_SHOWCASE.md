@@ -5,80 +5,78 @@
 
 ---
 
-## 1. The Goal & Constraint
-We set out to build **PING WARRIOR** — a 45-second, zero-install 3D esports booth mini-game for live Cloud9 events where network latency itself (`40ms → 220ms → 520ms Packet Loss → 999ms Mars Server`) is the core combat mechanic.
+## 1. The Goal & Engineering Constraints
+We built **PING WARRIOR** — a 45-second, zero-install 3D esports booth mini-game for live Cloud9 events where simulated network latency (`40ms → 220ms → 520ms Packet Loss → 999ms Lag Spikes`) is the core combat and scoring engine.
 
-Because live convention booths (LCS / VCT / GDC) have notoriously unreliable Wi-Fi, we enforced strict engineering constraints from day one:
-- **100% client-side, `$0` server cost** (pure TypeScript + Three.js + procedural WebAudio, zero external APIs or CDN dependencies).
-- **100% original IP & assets** (zero Riot Games / third-party trademarks or art).
-- **Deterministic simulation** (identical outcomes across 30Hz / 60Hz / 120Hz / 144Hz frame rates).
-- **Broadcast-ready visual polish** (60 FPS on laptop GPUs, instant comprehension in 3 seconds, 1-click `1200×630` 24-bit opaque PNG booth share card).
+Because live convention booths have notoriously unreliable Wi-Fi, we enforced strict engineering constraints:
+- **100% client-side, `$0` server cost**: Pure TypeScript + Three.js + local WebAudio. Once loaded in the browser, the game keeps running smoothly with zero backend calls even if venue Wi-Fi drops.
+- **Clean IP & explicit open licensing**: 100% original game code, 3D arena, UI, and glitched `PING WARRIOR` emblem, paired with clearly attributed open-licensed third-party assets (`Three.js` MIT, `Cinzel 700` & `Noto Serif SC 700` SIL OFL 1.1, and Juhani Junkala's *Epic Boss Battle* CC0 1.0 — see `public/THIRD_PARTY_LICENSES.txt`).
+- **Deterministic 1 ms simulation**: Fixed-step engine (`src/engine.ts`) decoupled from Three.js rendering (`src/world.ts`), producing identical outcomes across 30Hz / 60Hz / 120Hz / 144Hz displays.
+- **Booth-ready UX**: Unscripted fight-to-KO AI vs AI Attract Mode (2s idle), pre-duel keybinding confirmation, 1-click **Next Player** booth handover, dual-tab local `TOP SCORE / MOST WINS` leaderboard, `EN / 中文` switcher, and `1200×630` 24-bit opaque RGB meme share cards.
 
 ---
 
-## 2. Our Real Multi-Agent + JetBrains WebStorm Workflow
+## 2. Our Real Multi-Agent + JetBrains WebStorm Verification Loop
 
-Instead of "one-shot vibe-coding" in a single chat window, we ran a disciplined **Builder + Independent QA** multi-agent loop inside **JetBrains WebStorm** and **T3 Code**:
+Instead of "one-shot vibe-coding" in a single chat window, we enforced **strict role separation** across three agents plus human playtesting, anchored by **JetBrains WebStorm** and **GitHub Actions CI**:
 
 ```text
 ┌─────────────────────────────────────────────────────────────────────┐
-│  1. Architecture & Shared Type Contract (WebStorm + TypeScript)     │
-│     • Strict separation: pure deterministic engine vs Three.js view │
-│     • Zero DOM imports inside src/engine.ts                         │
+│  1. Human Product Director (Playtesting & Brutal Critique)          │
+│     • Drove major pivots: 2D lanes → 3D dark ruins arena, bespoke   │
+│       glitched logo, chamfered gold UI, offline serif fonts,        │
+│       global right-click protection, and CC0 orchestral lobby BGM   │
 └───────────────────────────────┬─────────────────────────────────────┘
                                 ▼
 ┌─────────────────────────────────────────────────────────────────────┐
-│  2. Implementation Agent (Engine, 3D World, Audio, Booth HUD)       │
-│     • Iterative implementation with Vitest TDD (9 suites, 217 tests)│
-│     • Headless Chromium + WebGL automated scenario replay           │
+│  2. Builder Agent (Exclusive Code Ownership in src/ & tests/)       │
+│     • Pure 1ms deterministic engine + Three.js 3D + WebAudio        │
+│     • Vitest TDD (9 suites, 217+ tests) + Playwright E2E            │
 └───────────────────────────────┬─────────────────────────────────────┘
                                 ▼
 ┌─────────────────────────────────────────────────────────────────────┐
-│  3. Independent Read-Only QA Agent (Zero Code Edits Allowed)        │
-│     • Runs pnpm test + pnpm build independently                     │
-│     • Captures live screenshots & inspects every pixel visually     │
-│     • Measures real GPU FPS & verifies 24-bit opaque PNG headers    │
+│  3. Independent Read-Only QA & External Judge Agents (Zero Edits)   │
+│     • Re-run pnpm test + pnpm build independently                   │
+│     • Inspect live WebGL screenshots & binary PNG headers (RGB24)   │
+│     • Cross-model hostile pre-submission audit (Codex)              │
 └───────────────────────────────┬─────────────────────────────────────┘
                                 ▼
 ┌─────────────────────────────────────────────────────────────────────┐
-│  4. Human-in-the-Loop Playtesting & Direction Pivots                │
-│     • Brutally honest visual & feel critiques drove 3 major pivots  │
+│  4. JetBrains WebStorm + GitHub Actions CI                          │
+│     • Project verification, TypeScript checking (tsc --noEmit),     │
+│       running the full Vitest suite in WebStorm's built-in terminal │
+│       (shown in our demo video), and automated Pages deployment     │
 └─────────────────────────────────────────────────────────────────────┘
 ```
 
-### How JetBrains WebStorm Anchored the Engineering Loop
-- **Strict TypeScript Refactoring**: As we pivoted through 3 major gameplay/visual iterations (from a 3-lane 2D prototype → open-plane 3D arena → dark ruins 1v1 duel with 4 skills + booth showstopper effects), WebStorm's TypeScript type checker and `tsc --noEmit` caught contract mismatches immediately before runtime.
-- **Vitest Test Runner Integration**: Running our **9 Vitest suites (217 tests)** directly inside WebStorm let us verify edge cases in milliseconds — including packet reordering under jitter, packet loss invariants, frame-rate determinism, CC0 orchestral lobby music & procedural combat SFX lifecycle, unscripted random-seed Attract Mode isolation, bilingual EN/中文 switching, 36 meme rank quips, and dual-tab TOP SCORE / MOST WINS persistence.
-- **Zero-Dependency Production Bundling**: Code-splitting Three.js (`three-core`, `three-renderer`, app bundle) kept the production Vite build fast (~135ms) and clean for static GitHub Pages deployment.
-
 ---
 
-## 3. Concrete Pivots Where Human Critique + Visual QA Beat Naive AI Generation
+## 3. Concrete Bugs & Pivots Caught by Real Human Playtesting + Independent Audits
 
-AI models are great at shipping a first draft fast, but naive AI output often looks generic or misses gameplay feel. Here are the **4 real engineering & visual pivots** our workflow caught and fixed:
+AI models can generate a first draft quickly, but real engineering quality came from catching concrete failures and iterating:
 
-### Pivot 1: From 3-Lane 2D Prototype → Free-Roam 3D Dark Ruins Arena
-- **What failed first**: Our initial v1 prototype used 3 discrete vertical lanes with primitive geometric shapes. Human playtesting immediately called it out: *"Why can I only move in 3 lanes? The art style looks rough."*
-- **How we fixed it**: Separated the deterministic physics/combat engine from rendering, rebuilt the arena into a circular dark-ruins 3D battlefield with 4 tactical grass bushes, following 3D camera, dual control schemes (`Mouse Right-Click + QWER` and `WASD + HJKL`), and 2P same-keyboard play.
+### Catch 1: From 3-Lane 2D Prototype → Free-Roam 3D Dark Ruins Arena
+- **What failed**: Early v1 used 3 discrete vertical lanes and primitive shapes. Human playtesting rejected it immediately.
+- **How we fixed it**: Decoupled deterministic combat physics (`src/engine.ts`) from rendering (`src/world.ts`) and rebuilt the battlefield into a circular 3D dark-ruins arena with 4 stealth grass patches (1P), open 2P arena, following 3D camera, and dual controls (`Mouse + QWER` / `WASD + HJKL` / `Local 2P`).
 
-### Pivot 2: Making High-Ping Latency *Visceral*, Not Just a Number
-- **What failed**: Early playtests showed spectators barely noticed a thin packet wire at the top of the screen; a judge playing for 15 seconds might miss the core `PING WARRIOR` high-latency hook.
-- **How we fixed it**: Added unmistakable broadcast-level sensory feedback:
-  - **520ms Packet Loss**: Full-screen RGB chromatic aberration + scanline glitch + distortion audio + red `X` on the live command wire + `// PACKET LOST //` banner.
-  - **800–999ms Danger Zone**: Arena perimeter glows molten crimson with pulsing edge vignette + `// LAG SPIKE //` alert.
-  - **999ms Psychic Parry**: 200ms hit-stop slow-motion + dynamic 3D camera zoom punch + golden shockwave ring + `◇ PSYCHIC PARRY! ◇` banner.
+### Catch 2: Making High-Ping Latency Visceral & Fun
+- **What failed**: Spectators couldn't feel latency from a small ping number alone.
+- **How we fixed it**: Added full-screen `520 ms` RGB scanline glitch (`// PACKET LOST //`), molten crimson `800–999 ms` perimeter glow, `Off the map` rubber-band dash scoring, and `200 ms` hit-stop slow-mo zoom punch on `520–999 ms` Psychic Parries.
 
-### Pivot 3: Removing Visual Clutter (`-1 / -2` Floating Numbers & Ghost Overlap)
-- **What failed**: Floating `-1 / -2` damage numbers and overlapping future-ghost silhouettes cluttered combat readability during fast melee/ranged exchanges.
-- **How we fixed it**: Removed floating damage numbers and ghost clutter while keeping crisp overhead segmented HP bars, full-body hit flash, audio feedback, and golden parry score callouts (`PARRY +390`).
+### Catch 3: Real-Player Right-Click Trap & Scripted Attract Mode
+- **What failed**: Frantic right-click kiting in `Mouse + QWER` mode triggered Chrome's native context menu when the cursor brushed HUD edges; and the first lobby AI demo used a fixed seed (`27`), making it look pre-recorded.
+- **How we fixed it**: Lifted `contextmenu` suppression and right-click steering to `window` (keeping `<input>` normal), added a `350 ms` post-match misclick guard, and switched Attract Mode to fresh random seeds fighting autonomously until a real KO.
 
-### Pivot 4: Frame-Rate Determinism, Bilingual Booth Polish & Share Cards
-- **Engineering verification**: Our test suite (`tests/engine.spec.ts`, `tests/balance.spec.ts`, `tests/highlights.spec.ts`, `tests/results.spec.ts`, `tests/attract.spec.ts`, `tests/language.spec.ts`, `tests/bindings.spec.ts`, `tests/audio.spec.ts`, `tests/audio-lifecycle.spec.ts`) validates **217 test cases** including multi-step simulation balance, unscripted 64-seed Attract Mode isolation, WebAudio + CC0 lobby music lifecycle, bilingual EN/中文 rendering, 36 meme quip cards, and deterministic replay.
-- **Real GPU & Pixel QA**: Our independent QA agent measured real hardware-accelerated rendering (~60 FPS steady on RTX 5060 Laptop GPU, DPR capped at `1.6` for smooth booth laptop performance) and verified all 72 exported `Save card` PNGs in both English and Chinese at exact binary level (`1200×630`, 8-bit, `colorType: 2` 24-bit opaque RGB) with locally bundled offline `Cinzel 700` + `Noto Serif SC 700` WOFF2 typography.
+### Catch 4: Independent Cross-Model Pre-Submission Audit (Codex)
+Before submitting, we ran a read-only hostile audit using a separate model (**Codex**) acting as a skeptical hackathon judge against our live GitHub Pages deployment (`https://lockybee.github.io/ping-warrior/`). It caught **4 real P0 issues** we fixed before shipping:
+1. **AFK Leaderboard Pollution**: An idle player taking zero actions could still earn passive network-anomaly points (`2,470 pts`) and enter the Top 5 leaderboard. Fixed by requiring active player input before awarding anomaly points or recording leaderboard entries.
+2. **Booth Visitor Handover**: Added a 1-click **`Next player` / `换下一位`** button on the results screen to clear the previous visitor's callsign cleanly for the next person in line.
+3. **Third-Party License Compliance**: Bundled `public/THIRD_PARTY_LICENSES.txt` (full Three.js MIT License + OFL fonts + CC0 audio notices) directly into the static GitHub Pages build.
+4. **Honest Documentation**: Removed overstated offline/timing claims so every statement in `README.md`, `AI_SHOWCASE.md`, and our Devpost page is 100% verifiable in the public repository and demo video.
 
 ---
 
 ## 4. Key Takeaways
-1. **Separate Builder & Reviewer roles**: Giving one agent strict read-only QA authority (prohibited from editing code) prevented "rubber-stamp testing" and forced real visual/pixel verification.
-2. **Never trust unit tests alone for games**: Our 217 Vitest tests guaranteed deterministic netcode math and audio lifecycle, while real headless WebGL screenshot captures + human playtesting caught every art, camera, logo, typography, right-click misclick, and pacing flaw.
-3. **Design for the live booth from line 1**: Auto-playing unscripted AI vs AI Attract Mode (2s idle, fresh random seed every match), Fullscreen booth toggle, local `localStorage` dual-tab `TOP SCORE / MOST WINS` leaderboard, 1-click `EN / 中文` toggle, offline zero-server reliability, and instant `1200×630` meme rank cards (`999ms PSYCHIC GOD`, `ZERO-LAG EXCUSE DENIED`) turn a browser game into a real crowd magnet.
+1. **Separate Builder & Read-Only QA roles**: Prohibiting the QA reviewer from editing code prevented rubber-stamp testing and surfaced real defects (including AFK scoring and browser right-click traps).
+2. **Cross-model pre-submission audits pay off**: Bringing in a fresh, skeptical reviewer with zero shared context caught compliance and booth-flow gaps that our main loop missed.
+3. **Deterministic tests + visual inspection together**: Vitest guarantees 1 ms simulation and audio lifecycle invariants in ~2–3 seconds (in both JetBrains WebStorm and GitHub Actions CI), while real WebGL screenshot/video inspection catches every layout, typography, and UX flaw.

@@ -60,6 +60,8 @@ export interface BotState {
 }
 export interface FighterState extends Vec2 {
   ai?: BotState
+  // Latched per seat for this duel only, before the simulated network can drop a command.
+  hasPlayerInput: boolean
   // Only on extrapolated display copies. Cover always uses the confirmed position.
   serverPosition?: Vec2
   id: PlayerId

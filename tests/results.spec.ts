@@ -2,11 +2,13 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { computeRank, queueInput, startGame, stepGame } from '../src/engine'
 import { Booth, callsign } from '../src/leaderboard'
 import { rgbPng } from '../src/rgb-png'
+import { breakdown } from '../src/scoring'
 import { cardData } from '../src/shareCard'
 import { NAMES, ROUND_DURATION_MS, type GameState, type PlayerId } from '../src/types'
 
 function timedOut(winner: PlayerId | 'draw'): GameState {
-  return { ...startGame(42, '2p'), status: 'ended', winner, winReason: 'timeout', elapsedMs: ROUND_DURATION_MS, remainingMs: 0 }
+  const bothPlayed = queueInput(queueInput(startGame(42, '2p'), 'p1', 'parry'), 'p2', 'parry')
+  return { ...bothPlayed, status: 'ended', winner, winReason: 'timeout', elapsedMs: ROUND_DURATION_MS, remainingMs: 0 }
 }
 
 describe('Local scores', () => {
@@ -23,9 +25,57 @@ describe('Local scores', () => {
     const scores = new Map<string, string>()
     if (old) scores.set('ping999_ring_scores_v1', JSON.stringify(old))
     const setItem = vi.fn((key: string, value: string) => { scores.set(key, value) })
-    vi.stubGlobal('localStorage', { getItem: (key: string) => scores.get(key) ?? null, setItem })
+    vi.stubGlobal('localStorage', {
+      getItem: (key: string) => scores.get(key) ?? null, setItem,
+      removeItem: (key: string) => scores.delete(key),
+    })
     return setItem
   }
+
+  it.each([5, 15])('keeps an idle solo KO out of both boards despite visible corrections (seed %i)', seed => {
+    const save = storage()
+    const booth = new Booth()
+    const before = [booth.top, booth.mostWins]
+    const end = stepGame(startGame(seed), 50000)
+    expect(end).toMatchObject({ status: 'ended', winner: 'p2', winReason: 'ko' })
+    expect(end.p1.longestJump).toBeGreaterThan(1.15)
+    expect(breakdown(end.p1).chaos).toBe(0)
+    expect(end.p1.score).toBe(0)
+    expect(end.events.some(e => e.owner === 'p1' && e.type === 'bonus')).toBe(false)
+    booth.record(end, { p1: 'VISITOR1', p2: 'AI' })
+    expect(save).not.toHaveBeenCalled()
+    expect(booth.samples).toBe(true)
+    expect([booth.top, booth.mostWins]).toEqual(before)
+  })
+
+  it('ignores an unattended timeout and credits just the active seat in a shared duel', () => {
+    const save = storage()
+    const booth = new Booth()
+    const idle = startGame(11, '2p', 0)
+    booth.record(stepGame(idle, ROUND_DURATION_MS), booth.names)
+    expect(save).not.toHaveBeenCalled()
+    const active = queueInput(idle, 'p2', 'ranged')
+    // Landing the wave briefly pauses the match clock for hit stop.
+    const end = stepGame(active, ROUND_DURATION_MS + 1000)
+    expect(end.winner).toBe('p2')
+    booth.record(end, booth.names)
+    expect(booth.top).toMatchObject([{ callsign: 'P2', fresh: true }])
+    expect(booth.mostWins).toMatchObject([{ callsign: 'P2', wins: 1 }])
+    save.mockClear()
+    booth.record(stepGame(idle, ROUND_DURATION_MS), booth.names)
+    expect(save).not.toHaveBeenCalled()
+    expect(booth.top).toMatchObject([{ callsign: 'P2', fresh: false }])
+    expect(booth.mostWins).toEqual(new Booth().mostWins)
+  })
+
+  it('never credits an inactive winner, even when the other seat played', () => {
+    storage()
+    const booth = new Booth()
+    const end = stepGame(queueInput(startGame(12, '2p', 0), 'p1', 'parry'), ROUND_DURATION_MS)
+    booth.record({ ...end, winner: 'p2' }, booth.names)
+    expect(booth.top.map(e => e.callsign)).toEqual(['P1'])
+    expect(booth.mostWins).toEqual([])
+  })
 
   it('shows five labelled samples only on first visit, without writing to disk', () => {
     const save = storage()
@@ -71,6 +121,26 @@ describe('Local scores', () => {
     expect(fresh.top).toHaveLength(0)
     expect(fresh.mostWins).toEqual([])
     expect(fresh.samples).toBe(false)
+  })
+
+  it('hands off both seats in place without erasing either leaderboard or unrelated settings', () => {
+    storage()
+    const booth = new Booth()
+    const liveNames = booth.names
+    booth.rename('p1', 'Vega')
+    booth.rename('p2', 'Orion')
+    booth.record(timedOut('p2'), liveNames)
+    localStorage.setItem('ping999_max_ping_ms', '777')
+    const saved = new Booth()
+    expect(booth.clearNames()).toBe(true)
+    expect(liveNames).toEqual({ p1: 'P1', p2: 'P2' })
+    expect(localStorage.getItem('ping999_names_v1')).toBeNull()
+    expect(localStorage.getItem('ping999_max_ping_ms')).toBe('777')
+    const reloaded = new Booth()
+    expect(reloaded.names).toEqual(liveNames)
+    expect(reloaded.top).toEqual(saved.top)
+    expect(reloaded.mostWins).toEqual(saved.mostWins)
+    expect(reloaded.mostWins[0].callsign).toBe('Orion')
   })
 
   it('replaces samples on a draw or an AI win, and only counts victories by humans', () => {
@@ -163,6 +233,9 @@ describe('Local scores', () => {
     expect(booth.mostWins).toEqual([])
     booth.record({ ...match, winner: 'p1' }, booth.names)
     booth.record({ ...match, winner: 'p1' }, booth.names)
+    expect(booth.mostWins).toMatchObject([{ callsign: 'Guest', wins: 2 }])
+    expect(booth.clearNames()).toBe(false)
+    expect(booth.names).toEqual({ p1: 'P1', p2: 'P2' })
     expect(booth.mostWins).toMatchObject([{ callsign: 'Guest', wins: 2 }])
     booth.reset()
     expect(booth.mostWins).toEqual([])
