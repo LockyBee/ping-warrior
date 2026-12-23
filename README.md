@@ -53,7 +53,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-- `pnpm test` — Run all **224 deterministic simulation, audio, bilingual & UI tests** (9 Vitest suites).
+- `pnpm test` — Run all **237 deterministic simulation, audio, bilingual & UI tests** (9 Vitest suites).
 - `pnpm build` — Type-check with `tsc --noEmit` and build the static bundle in `dist/`.
 - `pnpm preview` — Serve the production `dist/` bundle locally (stop `pnpm dev` first).
 

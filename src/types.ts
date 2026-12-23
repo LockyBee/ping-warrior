@@ -25,6 +25,7 @@ export const MELEE_RANGE = 2.45
 export const LUNGE = 1.35
 export const MELEE_HALF_ARC = 1.33
 export const PARRY_WINDOW_MS = 330
+export const EASY_PARRY_WINDOW_MS = PARRY_WINDOW_MS * 1.25
 export const COOLDOWN = { melee: 485, ranged: 945, parry: 1120, dash: 3850 }
 
 export interface CommandPacket {
@@ -62,6 +63,7 @@ export interface FighterState extends Vec2 {
   ai?: BotState
   // Latched per seat for this duel only, before the simulated network can drop a command.
   hasPlayerInput: boolean
+  lastActiveInputMs: number
   // Only on extrapolated display copies. Cover always uses the confirmed position.
   serverPosition?: Vec2
   id: PlayerId
@@ -145,6 +147,7 @@ export interface GameState {
   exhibition?: boolean
   status: 'idle' | 'playing' | 'ended'
   mode: GameMode
+  easy: boolean
   seed: number
   rngState: number
   nextId: number

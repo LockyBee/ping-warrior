@@ -1,10 +1,10 @@
-import { ORDER, keyName, movementLabel, slotFor, type Layout } from './bindings'
+import { keyName, movementLabel, skillsFor, slotFor, type Layout } from './bindings'
 import { ARENA_RADIUS, clamp } from './field'
 import { glow, line, oval } from './paint'
 import { COLORS, PLAYERS, type GameState, type PlayerId, type Skill } from './types'
 import { t } from './i18n'
 import { bonusName, linkName, skillName } from './labels'
-import { CHAOS_NAMES, type Bonus } from './scoring'
+import { canEarnChaos, CHAOS_NAMES, type Bonus } from './scoring'
 import { SIGNAL_MS, SPOTLIGHT_MS } from './highlights'
 import { flight, CRITICAL_MS, HIGH_PING_MS, MAX_PING_MS, linkAt, PING_SAMPLE_MS, WAIT_MARK_MS } from './network'
 
@@ -18,6 +18,8 @@ const chart = el<HTMLCanvasElement>('ping-graph')
 const graph = chart.getContext('2d')!
 const ping = el('hud-ping')
 const announcement = el('announce')
+const opening = el('opening-tip')
+const OPENING_MS = 2500
 const broadcast = el('broadcast')
 const meta = el('cast-meta')
 const headline = el('cast-head')
@@ -31,29 +33,67 @@ const tooltips: Record<Skill, () => string> = {
   dash: () => t('Burst in the chosen direction. Dodge an incoming shot or close the gap.', '向指定方向突进，躲开攻击或拉近距离。'),
   parry: () => t('Reflect a wave or repel a blade for 330 ms. The higher the ping, the more points.', '在 330 毫秒内反弹剑气或震退近战对手。延迟越高，得分越高。'),
 }
+const easyTips = {
+  ranged: () => t('Tap to fire a wave at your rival.', '轻按一次，自动瞄准对手发射剑气。'),
+  dash: () => t('Dash toward your rival.', '自动朝对手突进。'),
+  parry: () => t('Reflect a wave or repel a blade. Your parry lasts 25% longer.', '弹回剑气或震退近战对手。弹反窗口延长 25%。'),
+}
 const lossAt = { p1: -2000, p2: -2000 }
 const hints: Partial<Record<PlayerId, { node: HTMLElement; text: HTMLElement; standard: string; dash: string }>> = {}
 let pointerControls = false
+let easyControls = false
 let waveKey = ''
 let until = 0
 const slots: { id: PlayerId; skill: Skill; btn: HTMLButtonElement; cd: HTMLElement }[] = []
 function write(node: HTMLElement, str: string) { if (node.textContent !== str) node.textContent = str }
 
+function openingGuide(layout: Layout, two: boolean) {
+  const tag = (label: string) => {
+    const b = document.createElement('b')
+    b.textContent = label
+    opening.append(b)
+  }
+  const prompt = (key: string, action: string) => {
+    const span = document.createElement('span'), kbd = document.createElement('kbd')
+    kbd.textContent = key
+    span.append(kbd, action)
+    opening.append(span)
+  }
+  const movement = (id: PlayerId) => {
+    const label = movementLabel(layout[id].move)
+    return label.length <= 8 ? label : t('Keys', '方向键')
+  }
+  opening.replaceChildren()
+  if (two) {
+    prompt(movement('p1'), 'P1')
+    prompt(movement('p2'), 'P2')
+    tag(t('Tap Wave to auto-aim', '轻按剑气自动瞄准'))
+  } else {
+    if (easyControls) tag(t('Easy', '新手'))
+    prompt(pointerControls ? t('Right-click', '右键') : movement('p1'), t('Move', '移动'))
+    prompt(waveKey, easyControls ? t('Auto-aim', '自动瞄准') : pointerControls ? t('Hold to aim', '按住瞄准') : skillName('ranged'))
+    prompt(keyName(layout.p1.parry[0]), skillName('parry'))
+  }
+}
+
 // Refresh labels in place when rebinding mid-duel, preserving active score feeds.
 export function updateKeys(layout: Layout) {
   const two = !!hints.p2
   waveKey = keyName(layout.p1.ranged[0])
-  const skills = ORDER.map(skill => keyName(layout.p1[skill][0])).join('')
+  openingGuide(layout, two)
+  const skills = skillsFor(easyControls).map(skill => keyName(layout.p1[skill][0])).join('')
   const move = movementLabel(layout.p1.move)
   const title = (pointerControls ? t('Mouse', '鼠标') : move) + ' + ' + skills
   el('scheme').textContent = title.length <= 12 ? title : pointerControls ? t('Mouse + keys', '键鼠') : t('Keyboard', '键盘')
+  el('scheme').dataset.short = pointerControls ? t('Mouse', '鼠标') : move.length <= 4 ? move : t('Keys', '键盘')
   el('mute-btn').title = two || slotFor(layout, 'KeyM') ? t('Sound', '声音') : t('Sound (M)', '声音 (M)')
   el('help-btn').title = two || slotFor(layout, 'Slash') ? t('How to play', '玩法说明') : t('How to play (?)', '玩法说明 (?)')
   for (const id of PLAYERS) {
     const hint = hints[id], controls = layout[id]
     if (!hint) continue
     const wave = keyName(controls.ranged[0])
-    const aim = t('Hold ' + wave + ' to aim', '按住 ' + wave + ' 瞄准')
+    const aim = easyControls ? t('Auto-aim', '自动瞄准') : t('Hold ' + wave + ' to aim', '按住 ' + wave + ' 瞄准')
+    if (!two) write(hint.node.querySelector('b')!, easyControls ? t('EASY  ·  ', '新手  ·  ') : '')
     const movement = pointerControls ? t('Right-click', '右键') : movementLabel(controls.move)
     const trim = controls.adjust.map(keyName).join(' / ')
     hint.standard = movement + t(' to move  ·  ', pointerControls ? '移动  ·  ' : ' 移动  ·  ') +
@@ -68,7 +108,7 @@ export function updateKeys(layout: Layout) {
     write(kbd, labels[0])
     kbd.classList.toggle('long', labels[0].length > 3)
     write(btn.querySelector('small')!, skillName(skill))
-    write(btn.querySelector('.tip')!, tooltips[skill]())
+    write(btn.querySelector('.tip')!, easyControls && skill !== 'melee' ? easyTips[skill]() : tooltips[skill]())
     btn.setAttribute('aria-label', id.toUpperCase() + ' ' + skillName(skill) + ' (' + labels.join(t(' or ', ' 或 ')) + ')')
   }
 }
@@ -78,6 +118,11 @@ export function setup(s: GameState, mouse: boolean, layout: Layout, click: (id: 
   app.classList.toggle('two', two)
   app.classList.toggle('ready', ready)
   app.classList.toggle('playing', !ready)
+  easyControls = s.easy
+  el('easy-btn').hidden = two
+  el('easy-btn').setAttribute('aria-pressed', String(s.easy))
+  opening.hidden = ready
+  opening.style.opacity = '1'
   el('mode-1p-btn').setAttribute('aria-pressed', String(!two))
   el('mode-2p-btn').setAttribute('aria-pressed', String(two))
   el<HTMLButtonElement>('scheme').disabled = two
@@ -107,7 +152,7 @@ export function setup(s: GameState, mouse: boolean, layout: Layout, click: (id: 
     hint.append(name, text)
     group.append(hint)
     hints[id] = { node: hint, text, standard: '', dash: '' }
-    for (const skill of ORDER) {
+    for (const skill of skillsFor(s.easy)) {
       const btn = document.createElement('button')
       btn.id = (id === 'p1' ? 'skill-' : 'p2-skill-') + skill
       btn.className = 'skill ' + skill
@@ -141,8 +186,18 @@ export function notice(s: GameState) {
 
 // Two independent rows on each plate. Back-to-back awards wait their turn
 // instead of replacing one another. The match clock also pauses the feed.
-function scoreFeed(id: PlayerId, now: number) {
+function scoreFeed(id: PlayerId, s: GameState) {
+  const now = s.networkMs
   const feed = feeds[id], tray = earned[id]
+  // Clear visible and queued network banners together, without revoking
+  // earned points or hiding combat highlights when a player goes idle.
+  if (feed.length && !canEarnChaos(s, s[id])) {
+    for (let i = feed.length - 1; i >= 0; i--) {
+      if (!(feed[i].key in CHAOS_NAMES)) continue
+      tray.children[i]?.remove()
+      feed.splice(i, 1)
+    }
+  }
   while (feed[0]?.until && feed[0].until <= now) {
     tray.firstElementChild?.remove()
     feed.shift()
@@ -285,7 +340,7 @@ function inputHint(s: GameState, id: PlayerId, aimHint: string) {
   const hint = hints[id]
   if (!hint) return
   const signal = flight(s, id), f = s[id]
-  const atRim = s.status === 'playing' && s.currentPingMs >= HIGH_PING_MS &&
+  const atRim = !s.easy && s.status === 'playing' && s.currentPingMs >= HIGH_PING_MS &&
     Math.hypot(f.x, f.z) >= ARENA_RADIUS - 2.2 && f.cooldown.dash <= s.elapsedMs
   let state = '', message = aimHint || hint.standard
   if (!aimHint && atRim && (!signal || signal.packet.kind === 'move' || signal.packet.kind === 'steer')) {
@@ -317,6 +372,11 @@ export function lobbyHud(demo?: GameState) {
 }
 
 export function hud(s: GameState, held: (id: PlayerId, key: Skill) => boolean, clickHint: string) {
+  if (!opening.hidden) {
+    const left = OPENING_MS - s.stageMs
+    if (left <= 0 || s.status !== 'playing') opening.hidden = true
+    else if (left < 250) opening.style.opacity = String(left / 250)
+  }
   const seconds = Math.ceil(s.remainingMs / 1000)
   write(timer, '0:' + String(seconds).padStart(2, '0'))
   networkHud(s)
@@ -326,7 +386,7 @@ export function hud(s: GameState, held: (id: PlayerId, key: Skill) => boolean, c
   for (const id of PLAYERS) {
     inputHint(s, id, pointerControls ? aimHint : '')
     write(points[id], s[id].score.toLocaleString('en-US'))
-    scoreFeed(id, s.networkMs)
+    scoreFeed(id, s)
   }
   for (const { id, skill, cd, btn } of slots) {
     const remaining = s[id].cooldown[skill] - s.elapsedMs

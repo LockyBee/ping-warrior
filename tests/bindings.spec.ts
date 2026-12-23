@@ -30,7 +30,7 @@ describe('Held pointer movement', () => {
 describe('Local key bindings', () => {
   afterEach(() => vi.unstubAllGlobals())
 
-  it.each(['mouse', 'solo', 'shared'] as const)('only saves edits confirmed for the selected %s profile', profile => {
+  it.each(['mouse', 'solo', 'shared', 'easy-mouse', 'easy-solo'] as const)('only saves edits confirmed for the selected %s profile', profile => {
     const storage = new Map<string, string>()
     const setItem = vi.fn((key: string, value: string) => storage.set(key, value))
     vi.stubGlobal('localStorage', { getItem: (key: string) => storage.get(key) ?? null, setItem })
@@ -45,6 +45,18 @@ describe('Local key bindings', () => {
     expect(loadProfile(profile)).toEqual(draft)
     expect(setItem).toHaveBeenCalledTimes(1)
     expect(storage.size).toBe(1)
+  })
+
+  it('frees unused keys for Easy without rebinding full controls', () => {
+    const mouse = defaults('easy-mouse'), keyboard = defaults('easy-solo')
+    expect(slotFor(mouse, 'KeyW')).toBeUndefined()
+    expect(slotFor(mouse, 'ShiftLeft')).toBeUndefined()
+    expect(slotFor(keyboard, 'KeyJ')).toBeUndefined()
+    expect(slotFor(keyboard, 'KeyU')).toBeUndefined()
+    expect(slotFor(keyboard, 'KeyW')?.action).toBe('move')
+    expect(assignKey(mouse, wave, 'KeyW')).toBe('changed')
+    expect(slotFor(defaults('mouse'), 'KeyW')?.action).toBe('melee')
+    expect(slotFor(defaults('solo'), 'KeyJ')?.action).toBe('melee')
   })
 
   it('can confirm unchanged controls when browser storage is unavailable', () => {

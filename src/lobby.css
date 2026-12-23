@@ -58,6 +58,21 @@
 #setup button,#connection summary{font:600 1em/1 system-ui;height:var(--unit);padding:0 .95em}
 #setup .input-tools button{border:0;background:transparent;box-shadow:none}
 #setup .switch button{--cut:7px;--fill:linear-gradient(#111f30,#0a1725);--bevel:linear-gradient(#4a5060,#665638);color:#b5c8d6}
+#setup .compact{display:none}
+/* The solo assist is an independent switch, separate from the blue player tabs. */
+#setup #easy-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.62em;margin-left:.28em;
+  --bevel:var(--brass);color:#eed297;padding-inline:1em
+}
+#setup #easy-btn:after{
+  content:"";position:static;order:-1;width:.61em;height:.61em;box-sizing:border-box;
+  transform:rotate(45deg);border:1px solid #debc78;background:#040e1a;box-shadow:0 0 0 2px #060d18
+}
+#setup #easy-btn[aria-pressed=true]{
+  --fill:radial-gradient(ellipse at 50% 130%,#df9b3177,transparent 70%),linear-gradient(#69471f,#30200e 52%,#201609);
+  --bevel:linear-gradient(130deg,#ffd873,#fff6cf 25%,#975926 55%,#ffe197);color:#fff2c5
+}
+#setup #easy-btn[aria-pressed=true]:after{background:#ffe59a;border:1px solid #fff5d7;box-shadow:0 0 7px #ffa929}
 #setup .switch button[aria-pressed=true],#card-tabs button[aria-pressed=true]{
   --fill:radial-gradient(ellipse at 50% 135%,#18aadaac,transparent 62%),linear-gradient(#205779,#102b42 52%,#0b2537);
   --bevel:linear-gradient(125deg,#ecda97,#7fefff 33%,#248dad 66%,#f6db94);color:#edfcff
@@ -183,6 +198,36 @@
 @media(min-width:601px) and (max-width:680px) and (max-height:600px){
   .ready{--deck-clearance:151px}
   #setup{--unit:26px;padding-block:4px}
+}
+
+/* Keep the complete control strip on one line, including portrait phones. */
+@media(min-width:390px) and (max-width:680px){
+  #app.ready{--deck-clearance:calc(4.5vh + 137px)}
+  #setup{display:flex;--gap:clamp(4px,1vw,6px);gap:var(--gap);padding-inline:11px;font-size:clamp(11px,2.36vw,12px)}
+  #setup .switch{gap:3px}
+  #setup .switch button{padding-inline:.68em}
+  #setup #easy-btn{padding-inline:.76em}
+  #entrants input,.two #entrants input{width:6.3em}
+}
+@media(max-width:585px){
+  #setup .switch button span:not(.compact){display:none}
+  #setup .compact{display:inline}
+  #setup #scheme{font-size:0;padding:0 3px}
+  #scheme:before{content:attr(data-short);font-size:11px}
+  #scheme:after{font-size:11px}
+  #setup #easy-btn{padding-inline:.62em;gap:.45em;margin:0}
+}
+@media(min-width:390px) and (max-width:461px){
+  #setup .switch button{padding-inline:.6em}
+  #setup #connection summary{gap:.36em}
+  #connection summary svg{display:none}
+  #entrants{gap:4px}
+  #entrants label{gap:.34em}
+  #entrants input{width:5.9em}
+  .two #entrants input{width:5.35em}
+}
+@media(min-width:390px) and (max-width:680px) and (max-height:460px){
+  #app.ready{--deck-clearance:calc(100px + 1vh)}
 }
 
 /* One toggle in the toolbar, one inside the modal so the same card can be saved in either language. */

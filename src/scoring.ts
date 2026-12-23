@@ -6,6 +6,7 @@ import {
 } from './types'
 
 export const HP_POINTS = 50
+const ACTIVITY_WINDOW_MS = 4000
 export const COMBAT = { wave: 50, reflection: 30, slash: 60, finisher: 110, cut: 40, ko: 2000 }
 export const CHAOS_NAMES = {
   snap: 'Snapback', warp: 'Teleport', twin: 'Twin blink', outside: 'Off the map',
@@ -40,11 +41,14 @@ export function tally(f: FighterState) {
   f.score = parts.combat + parts.ko + parts.highlights + parts.chaos + parts.health
 }
 
+// Local match time keeps a network stall from extending the window, and a
+// paused menu from consuming it. Corrections still render for idle players.
+export function canEarnChaos(s: GameState, f: FighterState) {
+  return !!f.ai || (f.hasPlayerInput && s.stageMs - f.lastActiveInputMs <= ACTIVITY_WINDOW_MS)
+}
+
 export function award(s: GameState, f: FighterState, key: Bonus | 'combat', points: number) {
-  if (s.exhibition) return
-  // Knockback can produce a real correction on an unattended seat. Keep the
-  // visual correction, but grant neither points nor a bonus announcement.
-  if (!f.ai && !f.hasPlayerInput && key in CHAOS_NAMES) return
+  if (s.exhibition || (key in CHAOS_NAMES && !canEarnChaos(s, f))) return
   f.points = { ...f.points, [key]: f.points[key] + points }
   tally(f)
   if (key !== 'combat') {

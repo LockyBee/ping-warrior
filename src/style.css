@@ -185,6 +185,32 @@ html:lang(en) .two #bindings-btn span:before{content:"Player "}
 .hint[data-signal="waiting"] span:before{content:"";display:inline-block;vertical-align:-.04em;margin-right:.55em;width:.96em;height:.95em;background:currentColor;clip-path:polygon(0 70%,23% 70%,23% 100%,38% 100%,38% 35%,61% 35%,61% 100%,76% 100%,76% 0,100% 0,100% 100%,0 100%)}
 .hint[data-signal="delay"] span{color:#80f2c7}
 .hint[data-signal="lost"] span{color:#ff9081}
+
+/* The opening guide occupies the existing input-hint rail, outside the arena. */
+#opening-tip{
+  position:absolute;bottom:calc(100% + 23px);left:50%;transform:translateX(-50%);
+  display:flex;align-items:center;gap:1.2em;width:max-content;white-space:nowrap;pointer-events:none;
+  font:600 clamp(12px,1.02vw,17px)/1.3 system-ui;color:#f7f0db;
+  background:linear-gradient(90deg,transparent,#06111ef2 7%,#03101afa 50%,#06111ef2 93%,transparent);
+  padding:.45em 2.3em;border-block:1px solid;border-image:var(--hairline) 1
+}
+#opening-tip span{display:inline-flex;align-items:center;gap:.42em}
+#opening-tip b{color:#ffdb91;font:700 1em var(--display);letter-spacing:.055em}
+#opening-tip kbd{
+  font:700 .94em/1.2 system-ui;color:#9af3ff;padding:.12em .42em;
+  border:1px solid #568595;border-bottom-width:2px;background:linear-gradient(#20475d,#0c2033)
+}
+.two #opening-tip span:nth-child(2) kbd{color:#ffbcac;background:linear-gradient(#512425,#251623);border-color:#a46557}
+/* Enter can leave the pointer over a newly mounted skill. Give the short
+   opening guide priority, while the buttons themselves stay clickable. */
+#skills:has(#opening-tip:not([hidden])) :is(.hint,.tip){visibility:hidden}
+@media(max-width:740px),(max-height:570px){
+  #opening-tip{bottom:calc(100% + 11px);font-size:clamp(10px,2.7vw,12px);gap:.83em;padding:.32em 1.15em}
+}
+@media(max-width:420px){
+  #opening-tip{gap:.62em;padding-inline:.8em}
+  #opening-tip span{gap:.28em}
+}
 .panel{position:fixed;width:min(475px,94vw);padding:clamp(24px,3.8vh,40px);text-align:center;max-height:95dvh;overscroll-behavior:contain}
 #help-content{scrollbar-width:thin;scrollbar-gutter:stable}
 .panel small{font:600 11px/1.3 system-ui;color:#d9bd89;letter-spacing:.13em;text-transform:uppercase}

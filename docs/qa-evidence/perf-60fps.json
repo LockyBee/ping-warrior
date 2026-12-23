@@ -1,0 +1,45 @@
+{
+  "size": "1280x800",
+  "seed": 71,
+  "secondsPerRound": 7,
+  "errors": [],
+  "rounds": [
+    {
+      "current": false,
+      "fps": 56.38,
+      "frames": 395,
+      "p95": 17.1,
+      "longFrames": 3,
+      "peak": 999,
+      "active": true
+    },
+    {
+      "current": true,
+      "fps": 59.8,
+      "frames": 419,
+      "p95": 17.2,
+      "longFrames": 0,
+      "peak": 999,
+      "active": true
+    },
+    {
+      "current": true,
+      "fps": 59.95,
+      "frames": 420,
+      "p95": 17,
+      "longFrames": 0,
+      "peak": 999,
+      "active": true
+    },
+    {
+      "current": false,
+      "fps": 59.95,
+      "frames": 420,
+      "p95": 17.1,
+      "longFrames": 0,
+      "peak": 999,
+      "active": true
+    }
+  ],
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+}

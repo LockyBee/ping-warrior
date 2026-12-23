@@ -129,7 +129,7 @@ export function refreshResults() {
   populateBoard(el('leaderboard-list'), true)
   selectPlayer(selected)
   const { mode, duration } = data()
-  el('end-badge').textContent = mode + '  /  ' + duration
+  el('end-badge').textContent = mode + (s.easy ? t(' · Easy', ' · 新手') : '') + '  /  ' + duration
 }
 
 for (const id of PLAYERS) el('card-' + id).onclick = () => selectPlayer(id)

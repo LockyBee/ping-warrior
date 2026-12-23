@@ -357,4 +357,4 @@ async function checkHandoff(page, out) {
   console.log('Idle solo KO, samples, Main menu, EN/ZH Next player, both leaderboards and reload passed')
 }
 
-module.exports = { checkInput, checkHandoff, installGameClock }
+module.exports = { checkInput, checkHandoff, installGameClock, center, waitForResults }

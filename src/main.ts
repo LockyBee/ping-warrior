@@ -25,11 +25,16 @@ const range = el<HTMLInputElement>('ping-range')
 const numeric = el<HTMLInputElement>('ping-limit')
 const limitKey = 'ping999_max_ping_ms'
 const schemeKey = 'ping999_solo_scheme'
-const layouts = { mouse: loadProfile('mouse'), solo: loadProfile('solo'), shared: loadProfile('shared') }
+const easyKey = 'ping-warrior-easy'
+const layouts = {
+  mouse: loadProfile('mouse'), solo: loadProfile('solo'), shared: loadProfile('shared'),
+  'easy-mouse': loadProfile('easy-mouse'), 'easy-solo': loadProfile('easy-solo'),
+}
 const keys = new Set<string>()
 const aims: Partial<Record<PlayerId, Aim>> = {}
 let preview: Skill | null = null
 let mousePreferred = true
+let easyPreferred = false
 let limit = MAX_PING_MS
 let s = createInitialState()
 let cursor: Cursor | null = null
@@ -42,7 +47,11 @@ let demo: AttractDuel | undefined
 let repeatAt = { p1: 0, p2: 0 }
 
 function mouse() { return mousePreferred && s.mode === '1p' }
-function profile(): Profile { return s.mode === '2p' ? 'shared' : mouse() ? 'mouse' : 'solo' }
+function profile(): Profile {
+  if (s.mode === '2p') return 'shared'
+  if (s.easy) return mouse() ? 'easy-mouse' : 'easy-solo'
+  return mouse() ? 'mouse' : 'solo'
+}
 function layout() { return layouts[profile()] }
 function playing() { return s.status === 'playing' && !info.open && !editor.open && !result.open && !board.open }
 function react(next: GameState) {
@@ -68,7 +77,7 @@ function setLimit(value: number, editing = false) {
   range.style.setProperty('--fill', (limit / MAX_PING_MS * 100) + '%')
   range.setAttribute('aria-valuetext', limit ? limit + ' ms' : t('No delay', '无延迟'))
   if (!editing) numeric.value = String(limit)
-  if (s.status === 'idle' && limit !== s.maxPingMs) s = createInitialState(s.seed, s.mode, limit)
+  if (s.status === 'idle' && limit !== s.maxPingMs) s = createInitialState(s.seed, s.mode, limit, easyPreferred)
 }
 function saveLimit() {
   setLimit(numeric.valueAsNumber)
@@ -76,6 +85,7 @@ function saveLimit() {
 }
 try {
   mousePreferred = localStorage.getItem(schemeKey) !== 'solo'
+  easyPreferred = localStorage.getItem(easyKey) === '1'
   const saved = localStorage.getItem(limitKey)
   if (saved !== null && saved.trim()) limit = pingLimit(Number(saved))
 } catch { /* Keep defaults for private sessions. */ }
@@ -105,6 +115,7 @@ function steer(id: PlayerId) {
 
 function cast(id: PlayerId, skill: Skill, byPointer = false) {
   if (!playing()) return
+  if (s.easy) { send(id, skill); return }
   if (byPointer && skill !== 'parry') {
     const aim = mouseAim(displayState(s), scene.view, cursor, skill)
     send(id, skill, aim.target, fromAngle(aim.angle))
@@ -117,7 +128,7 @@ function cast(id: PlayerId, skill: Skill, byPointer = false) {
 
 function skillButton(id: PlayerId, skill: Skill) {
   if (s.status === 'idle') { announce(t('Start the duel to use abilities', '开始对决后即可使用技能'), 1000); return }
-  if (mouse() && skill !== 'parry') {
+  if (mouse() && !s.easy && skill !== 'parry') {
     preview = preview === skill ? null : skill
   } else cast(id, skill)
 }
@@ -192,7 +203,7 @@ function menu(mode: GameMode = s.mode) {
   if (info.open) info.close()
   if (result.open) result.close()
   resetInput()
-  s = createInitialState(20261217, mode, limit)
+  s = createInitialState(20261217, mode, limit, easyPreferred)
   synthAudio.setScene(demo ? 'demo' : 'menu')
   if (!demo) scene.reset()
   setup(s, mouse(), layout(), skillButton)
@@ -211,7 +222,7 @@ function begin() {
   cursor = lastPointer
   saveLimit()
   scene.reset()
-  s = startGame(crypto.getRandomValues(new Uint32Array(1))[0], s.mode, limit)
+  s = startGame(crypto.getRandomValues(new Uint32Array(1))[0], s.mode, limit, easyPreferred)
   last = performance.now()
   setup(s, mouse(), layout(), skillButton)
   refreshLobby(s.mode)
@@ -243,7 +254,10 @@ function refreshHelp() {
     lead.textContent = title + (isChinese() && title.endsWith('。') ? '' : ' ')
     para.append(lead, copy); text.append(para)
   }
-  add(t('Lag = Massive Points.', '趁卡顿狂赚高分。'), t(
+  add(t('Lag = Massive Points.', '趁卡顿狂赚高分。'), s.easy ? t(
+    'Keep moving, fire a wave or dash through lag spikes to earn network bonuses. Try a psychic parry at 520–999 ms.',
+    '高延迟时，走位、剑气和突进都能触发额外加分。试试在 520–999 毫秒时预判弹反！',
+  ) : t(
     'High ping and packet loss are your score engine! Moving, dashing, landing hits, and parrying during spikes earn huge anomaly bonuses — try dashing outward near the rim at 400+ ms or landing a 520–999 ms psychic parry.',
     '高延迟与丢包不是惩罚而是加分器！延迟飙升时继续移动、突进、命中与高延迟弹反可触发大量网络异常加分（400 ms 以上贴边外突被拉回场内、520–999 ms 极限弹反均有巨额奖励）。',
   ))
@@ -251,7 +265,10 @@ function refreshHelp() {
     `A KO wins immediately and earns ${COMBAT.ko.toLocaleString('en-US')} bonus points. If both fighters survive 45 seconds, the higher score wins. Each HP is worth ${HP_POINTS} points. Equal scores at time up mean a draw.`,
     `击倒对手立即获胜，额外获得 ${COMBAT.ko.toLocaleString('en-US')} 分。若双方都撑过 45 秒，就比总分。每点剩余生命值计 ${HP_POINTS} 分，总分相同则平局。`,
   ))
-  add(t('Watch your blade.', '留意剑气。'), t(
+  add(t('Watch your blade.', '留意剑气。'), s.easy ? t(
+    'Fire during a spike. If your wave freezes in midair or skips straight to a hit, you earn extra points.',
+    '延迟飙升时试着发射剑气。剑气停在半空或瞬移命中，都能拿到额外分数。',
+  ) : t(
     'Earn bonuses when a wave freezes or skips straight to a hit, a slash lands from out of reach, or different skills fire at once as the connection recovers.',
     '剑气停在半空、瞬移命中、隔空砍中对手，或网络恢复时多个技能一起打出，都能拿到额外分数。',
   ))
@@ -264,7 +281,13 @@ function refreshHelp() {
     const controls = layout()[id]
     const names = (codes: string[]) => codes.filter(Boolean).map(keyName).join(t(' or ', ' 或 '))
     const [wave, melee, dash, parry] = ORDER.map(skill => names(controls[skill]))
-    if (mouse()) {
+    if (s.easy) {
+      add(t('Easy · Auto-aim.', '新手 · 自动瞄准。'), (mouse()
+        ? t(`Right-click to move, ${names(controls.stop)} to stop. `, `右键移动，${names(controls.stop)} 停下。`)
+        : t(`Move with ${movementLabel(controls.move)}. `, `${movementLabel(controls.move)} 移动。`)) +
+        t(`Tap ${wave} to fire or ${dash} to dash toward your rival. Press ${parry} to parry. The higher the ping, the earlier you press.`,
+          `按 ${wave} 发射剑气，${dash} 冲向对手，${parry} 弹反。延迟越高，越要提前按。`))
+    } else if (mouse()) {
       add(t('Right-click to move.', '鼠标右键移动。'), t(
         `Hold to follow the cursor. ${names(controls.stop)} stops. Hold ${wave} to aim a sword wave and release to fire. Right-click cancels. ${melee} cleaves, ${dash} dashes and ${parry} parries. Hold ${names(controls.preview)} with a skill to preview it.`,
         `按住右键持续跟随光标，按 ${names(controls.stop)} 停下。按住 ${wave} 瞄准，松开发射剑气，右键取消。${melee} 横斩、${dash} 突进、${parry} 弹反。按住 ${names(controls.preview)} 再按技能键可预览。`,
@@ -289,10 +312,13 @@ function refreshHelp() {
     '本地双人模式下，双方始终可见。',
   ))
   add(t('Watch the ping.', '留意延迟。'), t(
-    'Both sides share random lag spikes. Inputs arrive late and movement can catch up in bursts. Above 400 ms, packets can drop. Set Max ping to 0 before a duel to disable lag.',
-    '双方共享随机网络波动，指令可能晚到，移动可能突然加速。延迟超过 400 毫秒时可能丢包。开局前将延迟上限设为 0 即可关闭延迟。',
+    'Both sides share lag spikes. Above 400 ms, packets can drop. Network bonuses pause after 4 seconds without a command. Set Max ping to 0 to disable lag.',
+    '双方共享随机延迟，超过 400 毫秒时可能丢包。连续 4 秒没有操作，网络异常加分就会暂停。开局前将延迟上限设为 0 可关闭延迟。',
   ))
-  add(t('Fight smart.', '攻防诀窍。'), t(
+  add(t('Fight smart.', '攻防诀窍。'), s.easy ? t(
+    'Wave and Dash aim at visible rivals automatically. If your rival hides, you fire straight ahead. Your parry lasts 25% longer.',
+    '剑气和突进会自动瞄准可见的对手。对手隐蔽时，你会向正前方出招。你的弹反窗口延长 25%。',
+  ) : t(
     'Parry for 330 ms to reflect waves or repel blades. Cleave cuts waves and hits harder on the third swing. Dash sideways to dodge.',
     '弹反有 330 毫秒的生效窗口，可弹回剑气或震退近战对手。横斩可斩断剑气，第三刀伤害更高。侧向突进能躲开攻击。',
   ))
@@ -308,9 +334,16 @@ el('next-player-btn').onclick = () => {
 }
 el('mode-1p-btn').onclick = () => { menu('1p'); el('mode-1p-btn').blur() }
 el('mode-2p-btn').onclick = () => { menu('2p'); el('mode-2p-btn').blur() }
+el('easy-btn').onclick = () => {
+  if (s.status !== 'idle' || s.mode !== '1p') return
+  easyPreferred = !easyPreferred
+  try { localStorage.setItem(easyKey, easyPreferred ? '1' : '0') } catch { /* Session only. */ }
+  menu()
+  el('easy-btn').blur()
+}
 el('scheme').onclick = () => {
   mousePreferred = !mousePreferred
-  try { localStorage.setItem(schemeKey, profile()) } catch { /* Session only. */ }
+  try { localStorage.setItem(schemeKey, mousePreferred ? 'mouse' : 'solo') } catch { /* Session only. */ }
   menu()
   el('scheme').blur()
 }
@@ -489,7 +522,8 @@ window.addEventListener('keydown', e => {
     else steer(id)
     return
   }
-  if (mouse()) {
+  if (s.easy) cast(id, action)
+  else if (mouse()) {
     if (controls.preview.some(k => keys.has(k)) || action === 'ranged') preview = action
     else { preview = null; cast('p1', action, true) }
   } else if (action === 'ranged') aimStart(id, e.code)

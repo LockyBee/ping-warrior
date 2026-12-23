@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { concealed, createInitialState, queueInput as input, startGame, stepGame as step } from '../src/engine'
+import { concealed, createInitialState, queueInput as input, startExhibition, startGame, stepGame as step } from '../src/engine'
 import { ARENA_RADIUS, AXIS, BRUSH_RADIUS, BUSHES, brushAt, delta, dist, field, fromAngle, offset } from '../src/field'
-import { MAX_HP, ROUND_DURATION_MS, WAVE_HEIGHT, WAVE_SPEED, WAVE_WINDUP_MS, type GameState } from '../src/types'
+import { MAX_HP, PARRY_WINDOW_MS, ROUND_DURATION_MS, WAVE_HEIGHT, WAVE_SPEED, WAVE_WINDUP_MS, type GameState } from '../src/types'
 import { flight, MAX_PING_MS, PING_SAMPLE_MS, RECEIPT_MS, visibleThrough } from '../src/network'
 import { beginAim, KEYS, MOUSE, mouseAim, ORDER, updateAim } from '../src/controls'
 import { View } from '../src/camera'
-import { beforeSync, breakdown, displayState, lift, reconcile, RING_EDGE, START_SCORE } from '../src/scoring'
+import { award, beforeSync, breakdown, CHAOS_NAMES, displayState, lift, reconcile, RING_EDGE, START_SCORE } from '../src/scoring'
 
 function match() { return startGame(24, '2p') }
 function fixedPing(ms: number) {
@@ -25,6 +25,118 @@ function advance(start: GameState, n: number, dt: number) {
   for (let i = 0; i < n; i++) s = step(s, dt)
   return s
 }
+
+describe('Booth Easy', () => {
+  it('is opt-in, and cannot change either local two-player duels or exhibitions', () => {
+    expect(startGame(3)).toEqual(startGame(3, '1p', 999, false))
+    expect(startGame(3, '2p', 999, true)).toEqual(startGame(3, '2p'))
+    expect(startExhibition(3, '1p').easy).toBe(false)
+    const both = input(input(startGame(3, '1p', 0, true), 'p1', 'parry'), 'p2', 'parry')
+    expect(both.p1.parryActiveUntilMs).toBe(PARRY_WINDOW_MS * 1.25)
+    expect(both.p2.parryActiveUntilMs).toBe(PARRY_WINDOW_MS)
+    expect(both.p1.cooldown.parry).toBe(both.p2.cooldown.parry)
+  })
+
+  it.each(['ranged', 'dash', 'melee'] as const)('aims %s at the visible rival on arrival, preserving full manual direction', skill => {
+    for (const easy of [false, true]) {
+      const s = startGame(1, '1p', 200, easy)
+      s.currentPingMs = 200
+      s.pingTrace = s.pingTrace.map(() => 200)
+      const sent = input(s, 'p1', skill, -9, 3, { x: -1, z: 0 })
+      expect(sent.packets[0].executed).toBe(false)
+      Object.assign(sent.p2, offset(sent.p1, 0, 5))
+      const arrived = step(sent, 200)
+      expect(arrived.p1.angle).toBeCloseTo(easy ? 0 : Math.PI)
+    }
+  })
+
+  it('does not reveal a hidden target or redirect a movement destination', () => {
+    const s = startGame(1, '1p', 0, true)
+    Object.assign(s.p2, offset({ x: 0, z: 0 }, BUSHES[0], BRUSH_RADIUS))
+    expect(concealed(s, s.p2)).toBe(true)
+    expect(input(s, 'p1', 'ranged', s.p2.x, s.p2.z).p1.cast?.angle).toBeCloseTo(s.p1.angle)
+    expect(input(s, 'p1', 'move', 3, -2).p1.target).toEqual({ x: 3, z: -2 })
+  })
+
+  it('extends protection on a real hit without shifting the first 80 ms precision bonus', () => {
+    function impact(at: number, easy: boolean) {
+      const s = step(input(startGame(8, '1p', 0, easy), 'p1', 'parry'), at - 1)
+      s.p1.parryPingMs = 999
+      s.projectiles.push({
+        ...offset(s.p1, 0, 1), owner: 'p2', velocity: { x: -9, z: 0 },
+        id: s.nextId++, reflectedCount: 0, spawnedAtMs: 0,
+      })
+      return step(s, 1).p1
+    }
+    expect(impact(330, false).perfectParries).toBe(1)
+    expect(impact(331, false).hp).toBe(MAX_HP - 1)
+    expect(impact(412, true).perfectParries).toBe(1)
+    expect(impact(413, true).hp).toBe(MAX_HP - 1)
+    expect(impact(80, true).points.precision).toBe(450)
+    expect(impact(81, true).points.precision).toBe(0)
+  })
+})
+
+describe('Player activity and network awards', () => {
+  it('retains full-mode awards before and after four seconds when the player keeps moving', () => {
+    // Same seed with a new target each second, replayed against the previous full-mode build.
+    let s = startGame(15)
+    const bonuses = []
+    for (let i = 0; i < 10; i++) {
+      s = step(input(s, 'p1', 'move', Math.cos(i) * 6, Math.sin(i) * 6), 1000)
+      for (const e of s.events) {
+        if (e.type === 'bonus' && e.owner === 'p1') bonuses.push([e.bonus, e.value])
+      }
+    }
+    expect(s.p1.lastActiveInputMs).toBe(9000)
+    expect(bonuses).toEqual([['snap', 1130], ['twin', 1510]])
+    expect(breakdown(s.p1).chaos).toBe(2640)
+  })
+
+  it('keeps a real 8.7 s teleport visible but unscored after one move and ten seconds idle', () => {
+    const s = startGame(15)
+    const sent = input(s, 'p1', 'move', s.p1.x + .2, s.p1.z)
+    const end = step(sent, 10000)
+    expect(end.p1.hasPlayerInput).toBe(true)
+    expect(end.p1.lastActiveInputMs).toBe(0)
+    expect(end.p1.longestJump).toBeGreaterThan(4)
+    expect(breakdown(end.p1).chaos).toBe(0)
+    expect(end.events.some(e => e.type === 'bonus' && e.owner === 'p1')).toBe(false)
+    expect(advance(sent, 100, 100).p1.points).toEqual(end.p1.points)
+  })
+
+  it('includes exactly 4000 ms, gates every chaos key independently, and resumes on the next input', () => {
+    const s = step(input(match(), 'p1', 'parry'), 4000)
+    award(s, s.p1, 'warp', 1500)
+    expect(s.p1.points.warp).toBe(1500)
+    const late = input(step(s, 1), 'p2', 'steer', 1, 0)
+    for (const key of Object.keys(CHAOS_NAMES) as (keyof typeof CHAOS_NAMES)[]) award(late, late.p1, key, 900)
+    expect(breakdown(late.p1).chaos).toBe(1500)
+    expect(late.events.some(e => e.type === 'bonus')).toBe(false)
+    award(late, late.p2, 'twin', 1230)
+    award(late, late.p1, 'combat', 50)
+    expect(late.p2.points.twin).toBe(1230)
+    expect(late.p1.points.combat).toBe(50)
+    const back = input(late, 'p1', 'move', 0, 0)
+    award(back, back.p1, 'snap', 1200)
+    expect(back.p1.points.snap).toBe(1200)
+    expect(back.events.at(-1)).toMatchObject({ type: 'bonus', bonus: 'snap' })
+  })
+
+  it('only refreshes on accepted commands, even when their packets are dropped', () => {
+    let s = step(input(fixedPing(999), 'p1', 'parry'), 3900)
+    s = input(s, 'p1', 'steer', 0, 0)
+    s = input(s, 'p1', 'move', s.p1.x, s.p1.z)
+    s.p1.cooldown.parry = 9999
+    s = input(s, 'p1', 'parry')
+    expect(s.p1.lastActiveInputMs).toBe(0)
+    s.rngState = 7
+    s = input(s, 'p1', 'ranged')
+    expect(s.packets.at(-1)?.dropped).toBe(true)
+    expect(s.p1.lastActiveInputMs).toBe(3900)
+    expect(input(step(s, 1), 'p1', 'ranged').p1.lastActiveInputMs).toBe(3900)
+  })
+})
 
 describe('Ring duel • deterministic network', () => {
   it('starts in opposite corners with no commands before play', () => {

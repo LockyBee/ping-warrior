@@ -53,7 +53,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-- `pnpm test` — 运行全部 **224 项确定性仿真、音频、双语与 UI 测试**（9 个 Vitest 套件）。
+- `pnpm test` — 运行全部 **237 项确定性仿真、音频、双语与 UI 测试**（9 个 Vitest 套件）。
 - `pnpm build` — 执行 `tsc --noEmit` 类型检查并将静态站点打包至 `dist/`。
 - `pnpm preview` — 本地预览 `dist/` 生产包（运行前请先停止 `pnpm dev`）。
 

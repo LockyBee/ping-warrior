@@ -68,8 +68,9 @@
     <footer id="deck">
       <section id="setup">
         <div class="switch" aria-label="Players" data-zh-aria="对战模式">
-          <button id="mode-1p-btn" aria-pressed="true" data-zh="单人对战 AI">1P vs AI</button>
-          <button id="mode-2p-btn" aria-pressed="false" data-zh="本地双人">Local 2P</button>
+          <button id="mode-1p-btn" aria-pressed="true" aria-label="1P vs AI" data-zh-aria="单人对战 AI"><span data-zh="单人对战 AI">1P vs AI</span><span class="compact">1P</span></button>
+          <button id="mode-2p-btn" aria-pressed="false" aria-label="Local 2P" data-zh-aria="本地双人"><span data-zh="本地双人">Local 2P</span><span class="compact">2P</span></button>
+          <button id="easy-btn" type="button" aria-pressed="false" data-zh="新手" title="Solo · Auto-aim Wave and Dash. Parry lasts 25% longer." data-zh-title="单人模式 · 剑气和突进自动瞄准，弹反窗口延长 25%。">Easy</button>
         </div>
         <div class="input-tools">
           <button id="scheme" title="Switch control scheme" data-zh-title="切换操作方式"></button>
@@ -96,6 +97,7 @@
         </details>
       </section>
       <div id="skills">
+        <div id="opening-tip" hidden></div>
         <div class="loadout" id="p1-actions"></div>
         <div class="loadout" id="p2-actions"></div>
       </div>

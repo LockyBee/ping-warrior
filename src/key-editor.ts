@@ -1,5 +1,5 @@
 import {
-  actionName, alternate, assignKey, defaults, keyName, ORDER, profileName, slotFor,
+  actionName, alternate, assignKey, defaults, keyName, profileName, skillsFor, slotFor,
   type Action, type Layout, type Profile, type Slot,
 } from './bindings'
 import { el } from './hud'
@@ -16,6 +16,7 @@ export type BindingIntent = 'edit' | 'start'
 
 export function editKeys(profile: Profile, current: Layout, intent: BindingIntent, apply: (next: Layout) => void) {
   const starting = intent === 'start'
+  const easy = profile === 'easy-mouse' || profile === 'easy-solo'
   const instruction = starting
     ? t('Select a key to change it. Press Enter when ready.', '点击键位可修改，准备好后按 Enter 进入对决。')
     : t('Select a key and press its replacement. Occupied keys swap places.', '点选键位后按新键。若新键已占用，将交换两个键位。')
@@ -73,7 +74,9 @@ export function editKeys(profile: Profile, current: Layout, intent: BindingInten
   editor.classList.toggle('shared', profile === 'shared')
   save.textContent = starting ? t('Enter arena', '进入对决') : t('Apply', '应用')
   guide.hidden = !starting
-  guide.textContent = profile === 'mouse'
+  if (easy) guide.textContent = (profile === 'easy-mouse' ? t('Right-click to move. ', '右键移动。') : '') +
+    t('Tap Wave or Dash to auto-aim. Parry lasts 25% longer.', '轻按剑气或突进，自动瞄准对手。弹反窗口延长 25%。')
+  else guide.textContent = profile === 'mouse'
     ? t('Right-click to move. Hold Wave to aim, release to fire.', '右键移动。按住剑气键瞄准，松开发射。')
     : t('Tap Wave to auto-aim. Hold it and steer with the movement keys.', '轻按剑气键自动瞄准，按住时可用移动键调整方向。')
   el('bind-mode').textContent = profileName(profile)
@@ -86,14 +89,15 @@ export function editKeys(profile: Profile, current: Layout, intent: BindingInten
       title.textContent = id.toUpperCase() + '  ·  ' + fighterName(id)
       column.append(title)
     }
-    for (const skill of ORDER) column.append(row(id, skill))
-    if (profile === 'mouse') {
-      column.append(row(id, 'stop'), row(id, 'preview'))
+    for (const skill of skillsFor(easy)) column.append(row(id, skill))
+    if (profile === 'mouse' || profile === 'easy-mouse') {
+      column.append(row(id, 'stop'))
+      if (!easy) column.append(row(id, 'preview'))
     } else {
       const grid = document.createElement('div')
       grid.className = 'bind-movement'
       for (const index of [0, 2, 1, 3]) grid.append(row(id, 'move', index))
-      grid.append(row(id, 'adjust', 0), row(id, 'adjust', 1))
+      if (!easy) grid.append(row(id, 'adjust', 0), row(id, 'adjust', 1))
       column.append(grid)
     }
     columns.append(column)

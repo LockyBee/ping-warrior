@@ -1,7 +1,7 @@
 import {
   COOLDOWN, DASH_MS, DASH_RANGE, FIGHTER_RADIUS, FIGHTER_SPEED, LUNGE, MAX_HP, MELEE_HALF_ARC, MELEE_RANGE,
   WAVE_LIFETIME_MS, WAVE_ORIGIN, WAVE_RADIUS, WAVE_SPEED, WAVE_WINDUP_MS,
-  PARRY_WINDOW_MS, PLAYERS, ROUND_DURATION_MS, enemy,
+  EASY_PARRY_WINDOW_MS, PARRY_WINDOW_MS, PLAYERS, ROUND_DURATION_MS, enemy,
   type ActionKind, type BotState, type CommandPacket, type FighterState, type GameEvent, type GameMode, type GameState,
   type PlayerId, type Projectile, type Skill, type Vec2,
 } from './types'
@@ -35,7 +35,8 @@ function networkSegment(seed: number, limit: number, startSample = 0) {
 function fighter(id: PlayerId): FighterState {
   const blue = id === 'p1'
   return {
-    id, hasPlayerInput: false, ...field(blue ? -3.9 : 3.9), angle: AXIS + (blue ? 0 : Math.PI),
+    id, hasPlayerInput: false, lastActiveInputMs: -Infinity,
+    ...field(blue ? -3.9 : 3.9), angle: AXIS + (blue ? 0 : Math.PI),
     target: null, steer: zero(), lastMoveId: 0, walking: false, distance: 0,
     vx: 0, vz: 0, correction: null, longestJump: 0, edgeRun: null,
     hp: MAX_HP, score: START_SCORE, points: blankPoints(), lastSkillGlitchMs: -Infinity,
@@ -46,7 +47,7 @@ function fighter(id: PlayerId): FighterState {
   }
 }
 
-export function createInitialState(seed = 20261217, mode: GameMode = '1p', limit = MAX_PING_MS): GameState {
+export function createInitialState(seed = 20261217, mode: GameMode = '1p', limit = MAX_PING_MS, easy = false): GameState {
   const maxPingMs = pingLimit(limit)
   const trace = networkSegment(seed, maxPingMs)
   const p1 = fighter('p1'), p2 = fighter('p2')
@@ -54,7 +55,8 @@ export function createInitialState(seed = 20261217, mode: GameMode = '1p', limit
     p2.ai = { nextThinkMs: 430, nextAttackMs: 875, nextMoveMs: 600, reacted: -1, lastSeen: point(p1) }
   }
   return {
-    status: 'idle', mode, seed, rngState: seed | 0, nextId: 1, networkMs: 0, staleMs: 0, elapsedMs: 0, carryMs: 0,
+    status: 'idle', mode, easy: mode === '1p' && easy, seed, rngState: seed | 0, nextId: 1,
+    networkMs: 0, staleMs: 0, elapsedMs: 0, carryMs: 0,
     remainingMs: ROUND_DURATION_MS, maxPingMs, pingTrace: trace, currentPingMs: trace[0], peakPingMs: trace[0],
     stageMs: 0, signal: null, spotlight: null,
     p1, p2, packets: [], projectiles: [], callouts: [], events: [],
@@ -62,8 +64,8 @@ export function createInitialState(seed = 20261217, mode: GameMode = '1p', limit
   }
 }
 
-export function startGame(seed?: number, mode?: GameMode, limit?: number): GameState {
-  const s = createInitialState(seed, mode, limit)
+export function startGame(seed?: number, mode?: GameMode, limit?: number, easy = false): GameState {
+  const s = createInitialState(seed, mode, limit, easy)
   s.status = 'playing'
   return s
 }
@@ -104,19 +106,28 @@ function send(s: GameState, owner: PlayerId, kind: ActionKind, target?: Vec2, di
   const now = s.networkMs
   const executeAtMs = now + Math.ceil(latencyMs / 2)
   const steer = kind === 'steer'
+  let active = !f.ai
   let aim = target
   if (kind === 'move' || steer) {
     if (!target) return
     // A stop packet (including an automatic release on pause) is not participation.
     aim = steer ? target : playable(target)
-    if (!f.ai) f.hasPlayerInput ||= steer ? moving(aim) : dist(f, aim) > .0001
+    active &&= steer ? moving(aim) : dist(f, aim) > .0001
     if (steer && moving(target)) aim = fromAngle(Math.atan2(target.z, target.x))
   } else {
     // Avoid reporting a sent skill when the server would discard it on cooldown.
     if (f.cooldown[kind] > executeAtMs + bufferMs || f.buffer?.kind === kind) return
     if (s.packets.some(p => p.owner === owner && p.kind === kind && !p.executed &&
       now - p.sentAtMs < COOLDOWN[kind] - bufferMs)) return
-    if (!f.ai) f.hasPlayerInput = true
+    // Untargeted casts acquire the visible opponent when the command arrives.
+    if (s.easy && owner === 'p1') {
+      aim = undefined
+      direction = undefined
+    }
+  }
+  if (active) {
+    f.hasPlayerInput = true
+    f.lastActiveInputMs = s.stageMs
   }
   // A lost release would make a fighter run forever. Send stops reliably, still delayed.
   const loss = clamp((latencyMs - 400) / 2500, 0, .12)
@@ -162,6 +173,10 @@ export function concealed(s: GameState, f: FighterState) {
   return brushAt(rival) !== patch && dist(rival, position) > 1.7
 }
 
+function parryWindow(s: GameState, id: PlayerId) {
+  return s.easy && id === 'p1' ? EASY_PARRY_WINDOW_MS : PARRY_WINDOW_MS
+}
+
 function execute(s: GameState, p: CommandPacket) {
   const f = s[p.owner], foe = s[enemy(f.id)], now = s.elapsedMs
   const { kind } = p
@@ -181,7 +196,7 @@ function execute(s: GameState, p: CommandPacket) {
   f.cooldown[kind] = now + COOLDOWN[kind]
   if (kind === 'parry') {
     f.parryPingMs = p.latencyMs
-    f.parryActiveUntilMs = now + PARRY_WINDOW_MS
+    f.parryActiveUntilMs = now + parryWindow(s, f.id)
     f.parryScored = false
     emit(s, 'parry-start', f, f.id)
     return
@@ -284,7 +299,7 @@ function reflect(s: GameState, f: FighterState, count: number) {
   f.maxPingParried = Math.max(f.parryPingMs, f.maxPingParried)
   const points = parryPoints(f.parryPingMs, f.combo)
   grant(s, f, points)
-  const earlyMs = s.elapsedMs - (f.parryActiveUntilMs - PARRY_WINDOW_MS)
+  const earlyMs = s.elapsedMs - (f.parryActiveUntilMs - parryWindow(s, f.id))
   if (f.parryPingMs >= 450 && earlyMs <= 80) award(s, f, 'precision', 450)
   if (count > 0) award(s, f, 'rally', count * 250)
   if (!highlightParry(s, f)) label(s, f, 'PARRY +' + points, '#ffe795')

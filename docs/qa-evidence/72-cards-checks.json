@@ -1,0 +1,1226 @@
+[
+  {
+    "rank": "999ms PSYCHIC GOD",
+    "seat": "p1",
+    "seed": 0,
+    "variant": 1,
+    "locale": "en",
+    "file": "01-1-en.png",
+    "quote": {
+      "str": "You parried tomorrow’s attack yesterday.",
+      "x": 56,
+      "y": 390,
+      "right": 590.90478515625,
+      "bottom": 419,
+      "font": "500 29px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "999ms PSYCHIC GOD",
+    "seat": "p1",
+    "seed": 0,
+    "variant": 1,
+    "locale": "zh",
+    "file": "01-1-zh.png",
+    "quote": {
+      "str": "对手明天才出的招，你昨天就弹回去了。",
+      "x": 57,
+      "y": 387,
+      "right": 560,
+      "bottom": 416,
+      "font": "500 29px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "999ms PSYCHIC GOD",
+    "seat": "p1",
+    "seed": 1,
+    "variant": 2,
+    "locale": "en",
+    "file": "01-2-en.png",
+    "quote": {
+      "str": "Your router is on Mars and you still read their soul.",
+      "x": 56,
+      "y": 392,
+      "right": 652.5703125,
+      "bottom": 418,
+      "font": "500 26px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "999ms PSYCHIC GOD",
+    "seat": "p1",
+    "seed": 1,
+    "variant": 2,
+    "locale": "zh",
+    "file": "01-2-zh.png",
+    "quote": {
+      "str": "网线插在火星上，照样把对面看穿了。",
+      "x": 59,
+      "y": 387,
+      "right": 531,
+      "bottom": 416,
+      "font": "500 29px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "999ms PSYCHIC GOD",
+    "seat": "p1",
+    "seed": 2,
+    "variant": 3,
+    "locale": "en",
+    "file": "01-3-en.png",
+    "quote": {
+      "str": "You didn’t react. You filed a parry permit in advance.",
+      "x": 56,
+      "y": 392,
+      "right": 649.75537109375,
+      "bottom": 418,
+      "font": "500 25px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "999ms PSYCHIC GOD",
+    "seat": "p1",
+    "seed": 2,
+    "variant": 3,
+    "locale": "zh",
+    "file": "01-3-zh.png",
+    "quote": {
+      "str": "这哪是反应，你这是提前一秒预约弹反。",
+      "x": 57,
+      "y": 387,
+      "right": 560,
+      "bottom": 416,
+      "font": "500 29px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "999ms PSYCHIC GOD",
+    "seat": "p1",
+    "seed": 3,
+    "variant": 4,
+    "locale": "en",
+    "file": "01-4-en.png",
+    "quote": {
+      "str": "Physics called. It wants a rematch.",
+      "x": 59,
+      "y": 390,
+      "right": 499.93994140625,
+      "bottom": 419,
+      "font": "500 29px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "999ms PSYCHIC GOD",
+    "seat": "p1",
+    "seed": 3,
+    "variant": 4,
+    "locale": "zh",
+    "file": "01-4-zh.png",
+    "quote": {
+      "str": "光速都不够你用，你直接靠算命打架。",
+      "x": 56,
+      "y": 387,
+      "right": 531,
+      "bottom": 417,
+      "font": "500 29px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "FIBER OPTIC MENACE",
+    "seat": "p1",
+    "seed": 0,
+    "variant": 3,
+    "locale": "en",
+    "file": "02-3-en.png",
+    "quote": {
+      "str": "Even packet loss stepped out of your way.",
+      "x": 59,
+      "y": 390,
+      "right": 604.2294921875,
+      "bottom": 419,
+      "font": "500 29px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "FIBER OPTIC MENACE",
+    "seat": "p1",
+    "seed": 0,
+    "variant": 3,
+    "locale": "zh",
+    "file": "02-3-zh.png",
+    "quote": {
+      "str": "连丢包见了你都得绕道走。",
+      "x": 57,
+      "y": 387,
+      "right": 386,
+      "bottom": 416,
+      "font": "500 29px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "FIBER OPTIC MENACE",
+    "seat": "p1",
+    "seed": 1,
+    "variant": 4,
+    "locale": "en",
+    "file": "02-4-en.png",
+    "quote": {
+      "str": "That wasn’t a duel. That was a bandwidth audit.",
+      "x": 57,
+      "y": 391,
+      "right": 659.681640625,
+      "bottom": 412,
+      "font": "500 28px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "FIBER OPTIC MENACE",
+    "seat": "p1",
+    "seed": 1,
+    "variant": 4,
+    "locale": "zh",
+    "file": "02-4-zh.png",
+    "quote": {
+      "str": "对面还在加载帧数，你已经在写结算感言了。",
+      "x": 57,
+      "y": 387,
+      "right": 618,
+      "bottom": 417,
+      "font": "500 29px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "FIBER OPTIC MENACE",
+    "seat": "p1",
+    "seed": 2,
+    "variant": 1,
+    "locale": "en",
+    "file": "02-1-en.png",
+    "quote": {
+      "str": "Your ISP just filed a balance complaint.",
+      "x": 56,
+      "y": 390,
+      "right": 564.552734375,
+      "bottom": 419,
+      "font": "500 29px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "FIBER OPTIC MENACE",
+    "seat": "p1",
+    "seed": 2,
+    "variant": 1,
+    "locale": "zh",
+    "file": "02-1-zh.png",
+    "quote": {
+      "str": "运营商连夜发邮件求你削弱自己。",
+      "x": 57,
+      "y": 387,
+      "right": 473,
+      "bottom": 416,
+      "font": "500 29px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "FIBER OPTIC MENACE",
+    "seat": "p1",
+    "seed": 3,
+    "variant": 2,
+    "locale": "en",
+    "file": "02-2-en.png",
+    "quote": {
+      "str": "Are you sitting directly on top of the server rack?",
+      "x": 56,
+      "y": 391,
+      "right": 655.86767578125,
+      "bottom": 418,
+      "font": "500 27px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "FIBER OPTIC MENACE",
+    "seat": "p1",
+    "seed": 3,
+    "variant": 2,
+    "locale": "zh",
+    "file": "02-2-zh.png",
+    "quote": {
+      "str": "老实交代，你是不是把电脑直接插机房里了？",
+      "x": 57,
+      "y": 387,
+      "right": 622,
+      "bottom": 416,
+      "font": "500 29px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "AIRPLANE WI-FI SURVIVOR",
+    "seat": "p1",
+    "seed": 0,
+    "variant": 1,
+    "locale": "en",
+    "file": "03-1-en.png",
+    "quote": {
+      "str": "You won on one bar and a bag of peanuts.",
+      "x": 56,
+      "y": 390,
+      "right": 612.1875,
+      "bottom": 419,
+      "font": "500 29px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "AIRPLANE WI-FI SURVIVOR",
+    "seat": "p1",
+    "seed": 0,
+    "variant": 1,
+    "locale": "zh",
+    "file": "03-1-zh.png",
+    "quote": {
+      "str": "一格信号配半包花生米，照样拿捏对面。",
+      "x": 57,
+      "y": 387,
+      "right": 560,
+      "bottom": 416,
+      "font": "500 29px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "AIRPLANE WI-FI SURVIVOR",
+    "seat": "p1",
+    "seed": 1,
+    "variant": 2,
+    "locale": "en",
+    "file": "03-2-en.png",
+    "quote": {
+      "str": "Your character teleported enough for frequent-flyer miles.",
+      "x": 56,
+      "y": 395,
+      "right": 661.6171875,
+      "bottom": 417,
+      "font": "500 23px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "AIRPLANE WI-FI SURVIVOR",
+    "seat": "p1",
+    "seed": 1,
+    "variant": 2,
+    "locale": "zh",
+    "file": "03-2-zh.png",
+    "quote": {
+      "str": "你这瞬移频率，航空公司都该给你发金卡。",
+      "x": 57,
+      "y": 387,
+      "right": 589,
+      "bottom": 417,
+      "font": "500 29px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "AIRPLANE WI-FI SURVIVOR",
+    "seat": "p1",
+    "seed": 2,
+    "variant": 3,
+    "locale": "en",
+    "file": "03-3-en.png",
+    "quote": {
+      "str": "Slideshow FPS, championship mindset.",
+      "x": 58,
+      "y": 390,
+      "right": 564.779296875,
+      "bottom": 419,
+      "font": "500 29px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "AIRPLANE WI-FI SURVIVOR",
+    "seat": "p1",
+    "seed": 2,
+    "variant": 3,
+    "locale": "zh",
+    "file": "03-3-zh.png",
+    "quote": {
+      "str": "别人打动作游戏，你用 PPT 打出冠军操作。",
+      "x": 57,
+      "y": 387,
+      "right": 596.8447265625,
+      "bottom": 416,
+      "font": "500 29px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "AIRPLANE WI-FI SURVIVOR",
+    "seat": "p1",
+    "seed": 3,
+    "variant": 4,
+    "locale": "en",
+    "file": "03-4-en.png",
+    "quote": {
+      "str": "Powered by willpower and 12% packet delivery.",
+      "x": 59,
+      "y": 391,
+      "right": 654.185546875,
+      "bottom": 418,
+      "font": "500 28px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "AIRPLANE WI-FI SURVIVOR",
+    "seat": "p1",
+    "seed": 3,
+    "variant": 4,
+    "locale": "zh",
+    "file": "03-4-zh.png",
+    "quote": {
+      "str": "指令全靠随缘送达，全凭一身正气硬赢。",
+      "x": 57,
+      "y": 387,
+      "right": 560,
+      "bottom": 417,
+      "font": "500 29px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "PACKET LOSS VICTIM",
+    "seat": "p2",
+    "seed": 0,
+    "variant": 3,
+    "locale": "en",
+    "file": "04-3-en.png",
+    "quote": {
+      "str": "Half your inputs vanished in the Bermuda Triangle.",
+      "x": 58,
+      "y": 392,
+      "right": 652.875,
+      "bottom": 418,
+      "font": "500 26px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "PACKET LOSS VICTIM",
+    "seat": "p2",
+    "seed": 0,
+    "variant": 3,
+    "locale": "zh",
+    "file": "04-3-zh.png",
+    "quote": {
+      "str": "你按的技能一半都发往百慕大三角了。",
+      "x": 57,
+      "y": 387,
+      "right": 531,
+      "bottom": 416,
+      "font": "500 29px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "PACKET LOSS VICTIM",
+    "seat": "p2",
+    "seed": 1,
+    "variant": 4,
+    "locale": "en",
+    "file": "04-4-en.png",
+    "quote": {
+      "str": "Not a skill issue. Your packets went on strike.",
+      "x": 59,
+      "y": 390,
+      "right": 642.70263671875,
+      "bottom": 419,
+      "font": "500 29px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "PACKET LOSS VICTIM",
+    "seat": "p2",
+    "seed": 1,
+    "variant": 4,
+    "locale": "zh",
+    "file": "04-4-zh.png",
+    "quote": {
+      "str": "不是你菜，是你的数据包集体请年假了。",
+      "x": 56,
+      "y": 387,
+      "right": 560,
+      "bottom": 417,
+      "font": "500 29px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "PACKET LOSS VICTIM",
+    "seat": "p2",
+    "seed": 2,
+    "variant": 1,
+    "locale": "en",
+    "file": "04-1-en.png",
+    "quote": {
+      "str": "Your comeback is still in transit.",
+      "x": 56,
+      "y": 390,
+      "right": 469.283203125,
+      "bottom": 412,
+      "font": "500 29px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "PACKET LOSS VICTIM",
+    "seat": "p2",
+    "seed": 2,
+    "variant": 1,
+    "locale": "zh",
+    "file": "04-1-zh.png",
+    "quote": {
+      "str": "你的反杀指令正在快递中转站滞留。",
+      "x": 57,
+      "y": 387,
+      "right": 502,
+      "bottom": 417,
+      "font": "500 29px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "PACKET LOSS VICTIM",
+    "seat": "p2",
+    "seed": 3,
+    "variant": 2,
+    "locale": "en",
+    "file": "04-2-en.png",
+    "quote": {
+      "str": "Your parry arrived three business days late.",
+      "x": 56,
+      "y": 390,
+      "right": 619.890625,
+      "bottom": 419,
+      "font": "500 29px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "PACKET LOSS VICTIM",
+    "seat": "p2",
+    "seed": 3,
+    "variant": 2,
+    "locale": "zh",
+    "file": "04-2-zh.png",
+    "quote": {
+      "str": "你的弹反预计三个工作日后送达战场。",
+      "x": 57,
+      "y": 387,
+      "right": 531,
+      "bottom": 416,
+      "font": "500 29px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "BLAME THE ROUTER",
+    "seat": "p2",
+    "seed": 0,
+    "variant": 2,
+    "locale": "en",
+    "file": "05-2-en.png",
+    "quote": {
+      "str": "Someone in the building just opened a 4K stream.",
+      "x": 58,
+      "y": 392,
+      "right": 646.298828125,
+      "bottom": 418,
+      "font": "500 26px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "BLAME THE ROUTER",
+    "seat": "p2",
+    "seed": 0,
+    "variant": 2,
+    "locale": "zh",
+    "file": "05-2-zh.png",
+    "quote": {
+      "str": "一定是隔壁有人偷偷开下载抢网速了。",
+      "x": 57,
+      "y": 387,
+      "right": 531,
+      "bottom": 416,
+      "font": "500 29px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "BLAME THE ROUTER",
+    "seat": "p2",
+    "seed": 1,
+    "variant": 3,
+    "locale": "en",
+    "file": "05-3-en.png",
+    "quote": {
+      "str": "Your router blinked red and quietly judged you.",
+      "x": 56,
+      "y": 391,
+      "right": 659.107421875,
+      "bottom": 418,
+      "font": "500 28px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "BLAME THE ROUTER",
+    "seat": "p2",
+    "seed": 1,
+    "variant": 3,
+    "locale": "zh",
+    "file": "05-3-zh.png",
+    "quote": {
+      "str": "路由器闪了两下红灯，并礼貌地放弃了治疗。",
+      "x": 57,
+      "y": 387,
+      "right": 618,
+      "bottom": 416,
+      "font": "500 29px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "BLAME THE ROUTER",
+    "seat": "p2",
+    "seed": 2,
+    "variant": 4,
+    "locale": "en",
+    "file": "05-4-en.png",
+    "quote": {
+      "str": "Legally cleared to blame Wi-Fi for 24 hours.",
+      "x": 59,
+      "y": 390,
+      "right": 629.689453125,
+      "bottom": 419,
+      "font": "500 29px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "BLAME THE ROUTER",
+    "seat": "p2",
+    "seed": 2,
+    "variant": 4,
+    "locale": "zh",
+    "file": "05-4-zh.png",
+    "quote": {
+      "str": "恭喜获得 24 小时合法甩锅给 Wi-Fi 许可证。",
+      "x": 56,
+      "y": 387,
+      "right": 607.08251953125,
+      "bottom": 416,
+      "font": "500 29px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "BLAME THE ROUTER",
+    "seat": "p2",
+    "seed": 3,
+    "variant": 1,
+    "locale": "en",
+    "file": "05-1-en.png",
+    "quote": {
+      "str": "Have you tried turning the duel off and on again?",
+      "x": 58,
+      "y": 392,
+      "right": 640.4951171875,
+      "bottom": 418,
+      "font": "500 26px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "BLAME THE ROUTER",
+    "seat": "p2",
+    "seed": 3,
+    "variant": 1,
+    "locale": "zh",
+    "file": "05-1-zh.png",
+    "quote": {
+      "str": "要不把这局拔掉电源，等十秒再重插试试？",
+      "x": 57,
+      "y": 387,
+      "right": 593,
+      "bottom": 416,
+      "font": "500 29px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "PRIORITY PACKET",
+    "seat": "p1",
+    "seed": 0,
+    "variant": 1,
+    "locale": "en",
+    "file": "06-1-en.png",
+    "quote": {
+      "str": "Your inputs skipped the queue.",
+      "x": 56,
+      "y": 390,
+      "right": 463.91650390625,
+      "bottom": 419,
+      "font": "500 29px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "PRIORITY PACKET",
+    "seat": "p1",
+    "seed": 0,
+    "variant": 1,
+    "locale": "zh",
+    "file": "06-1-zh.png",
+    "quote": {
+      "str": "你的指令自带 VIP 通道，全程免排队。",
+      "x": 57,
+      "y": 387,
+      "right": 532.9541015625,
+      "bottom": 417,
+      "font": "500 29px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "PRIORITY PACKET",
+    "seat": "p1",
+    "seed": 1,
+    "variant": 2,
+    "locale": "en",
+    "file": "06-2-en.png",
+    "quote": {
+      "str": "Clean reads, zero mercy, mild turbulence.",
+      "x": 57,
+      "y": 390,
+      "right": 595.7900390625,
+      "bottom": 419,
+      "font": "500 29px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "PRIORITY PACKET",
+    "seat": "p1",
+    "seed": 1,
+    "variant": 2,
+    "locale": "zh",
+    "file": "06-2-zh.png",
+    "quote": {
+      "str": "网速虽有点颠，但你下手稳得像老司机。",
+      "x": 59,
+      "y": 387,
+      "right": 560,
+      "bottom": 416,
+      "font": "500 29px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "PRIORITY PACKET",
+    "seat": "p1",
+    "seed": 2,
+    "variant": 3,
+    "locale": "en",
+    "file": "06-3-en.png",
+    "quote": {
+      "str": "Lag tried to nerf you and gave up halfway.",
+      "x": 59,
+      "y": 390,
+      "right": 611.9892578125,
+      "bottom": 419,
+      "font": "500 29px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "PRIORITY PACKET",
+    "seat": "p1",
+    "seed": 2,
+    "variant": 3,
+    "locale": "zh",
+    "file": "06-3-zh.png",
+    "quote": {
+      "str": "高延迟试图制裁你，结果半路被你反杀了。",
+      "x": 57,
+      "y": 387,
+      "right": 589,
+      "bottom": 416,
+      "font": "500 29px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "PRIORITY PACKET",
+    "seat": "p1",
+    "seed": 3,
+    "variant": 4,
+    "locale": "en",
+    "file": "06-4-en.png",
+    "quote": {
+      "str": "Delivered ahead of schedule with signature required.",
+      "x": 58,
+      "y": 392,
+      "right": 654.455078125,
+      "bottom": 418,
+      "font": "500 25px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "PRIORITY PACKET",
+    "seat": "p1",
+    "seed": 3,
+    "variant": 4,
+    "locale": "zh",
+    "file": "06-4-zh.png",
+    "quote": {
+      "str": "你的剑气准时签收，顺便给了对面一个差评。",
+      "x": 57,
+      "y": 387,
+      "right": 618,
+      "bottom": 417,
+      "font": "500 29px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "LOCALHOST LEGEND",
+    "seat": "p1",
+    "seed": 0,
+    "variant": 1,
+    "locale": "en",
+    "file": "07-1-en.png",
+    "quote": {
+      "str": "Zero lag. Zero witnesses. Keep the receipt.",
+      "x": 57,
+      "y": 390,
+      "right": 609.56787109375,
+      "bottom": 419,
+      "font": "500 29px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "LOCALHOST LEGEND",
+    "seat": "p1",
+    "seed": 0,
+    "variant": 1,
+    "locale": "zh",
+    "file": "07-1-zh.png",
+    "quote": {
+      "str": "零延迟无目击证人，建议截图留作呈堂证供。",
+      "x": 56,
+      "y": 387,
+      "right": 618,
+      "bottom": 417,
+      "font": "500 29px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "LOCALHOST LEGEND",
+    "seat": "p1",
+    "seed": 1,
+    "variant": 2,
+    "locale": "en",
+    "file": "07-2-en.png",
+    "quote": {
+      "str": "0ms ping — pure unfiltered hand diff.",
+      "x": 57,
+      "y": 390,
+      "right": 551.70947265625,
+      "bottom": 419,
+      "font": "500 29px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "LOCALHOST LEGEND",
+    "seat": "p1",
+    "seed": 1,
+    "variant": 2,
+    "locale": "zh",
+    "file": "07-2-zh.png",
+    "quote": {
+      "str": "0ms 零借口局，纯靠手速把对面打服。",
+      "x": 57,
+      "y": 387,
+      "right": 535.26220703125,
+      "bottom": 417,
+      "font": "500 29px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "LOCALHOST LEGEND",
+    "seat": "p1",
+    "seed": 2,
+    "variant": 3,
+    "locale": "en",
+    "file": "07-3-en.png",
+    "quote": {
+      "str": "Now try it again with 999ms on, coward.",
+      "x": 59,
+      "y": 390,
+      "right": 588.5400390625,
+      "bottom": 419,
+      "font": "500 29px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "LOCALHOST LEGEND",
+    "seat": "p1",
+    "seed": 2,
+    "variant": 3,
+    "locale": "zh",
+    "file": "07-3-zh.png",
+    "quote": {
+      "str": "零延迟算什么本事，有种把 999ms 打开再战！",
+      "x": 56,
+      "y": 387,
+      "right": 633.689453125,
+      "bottom": 417,
+      "font": "500 29px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "LOCALHOST LEGEND",
+    "seat": "p1",
+    "seed": 3,
+    "variant": 4,
+    "locale": "en",
+    "file": "07-4-en.png",
+    "quote": {
+      "str": "Smooth as butter, ruthless as a ranked promo.",
+      "x": 58,
+      "y": 390,
+      "right": 660.388671875,
+      "bottom": 419,
+      "font": "500 29px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "LOCALHOST LEGEND",
+    "seat": "p1",
+    "seed": 3,
+    "variant": 4,
+    "locale": "zh",
+    "file": "07-4-zh.png",
+    "quote": {
+      "str": "丝滑得像德芙，下手狠得像晋级赛生死局。",
+      "x": 57,
+      "y": 387,
+      "right": 589,
+      "bottom": 416,
+      "font": "500 29px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "SKILL ISSUE OFFLINE",
+    "seat": "p2",
+    "seed": 0,
+    "variant": 2,
+    "locale": "en",
+    "file": "08-2-en.png",
+    "quote": {
+      "str": "0ms detected. File your complaint locally.",
+      "x": 57,
+      "y": 390,
+      "right": 597.84326171875,
+      "bottom": 419,
+      "font": "500 29px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "SKILL ISSUE OFFLINE",
+    "seat": "p2",
+    "seed": 0,
+    "variant": 2,
+    "locale": "zh",
+    "file": "08-2-zh.png",
+    "quote": {
+      "str": "检测到 0ms 延迟，建议直接向自己的双手维权。",
+      "x": 57,
+      "y": 388,
+      "right": 637.8125,
+      "bottom": 416,
+      "font": "500 28px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "SKILL ISSUE OFFLINE",
+    "seat": "p2",
+    "seed": 1,
+    "variant": 3,
+    "locale": "en",
+    "file": "08-3-en.png",
+    "quote": {
+      "str": "The router has an airtight alibi this time.",
+      "x": 57,
+      "y": 390,
+      "right": 583.923828125,
+      "bottom": 419,
+      "font": "500 29px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "SKILL ISSUE OFFLINE",
+    "seat": "p2",
+    "seed": 1,
+    "variant": 3,
+    "locale": "zh",
+    "file": "08-3-zh.png",
+    "quote": {
+      "str": "路由器拥有完美不在场证明，这锅甩不出去。",
+      "x": 57,
+      "y": 387,
+      "right": 618,
+      "bottom": 416,
+      "font": "500 29px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "SKILL ISSUE OFFLINE",
+    "seat": "p2",
+    "seed": 2,
+    "variant": 4,
+    "locale": "en",
+    "file": "08-4-en.png",
+    "quote": {
+      "str": "Ping was innocent. Check the keyboard operator.",
+      "x": 59,
+      "y": 391,
+      "right": 654.099609375,
+      "bottom": 418,
+      "font": "500 27px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "SKILL ISSUE OFFLINE",
+    "seat": "p2",
+    "seed": 2,
+    "variant": 4,
+    "locale": "zh",
+    "file": "08-4-zh.png",
+    "quote": {
+      "str": "网络完全无罪，建议排查键盘前 30 厘米故障。",
+      "x": 59,
+      "y": 387,
+      "right": 637.14453125,
+      "bottom": 416,
+      "font": "500 29px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "SKILL ISSUE OFFLINE",
+    "seat": "p2",
+    "seed": 3,
+    "variant": 1,
+    "locale": "en",
+    "file": "08-1-en.png",
+    "quote": {
+      "str": "Zero ping. There goes the alibi.",
+      "x": 57,
+      "y": 390,
+      "right": 464.4970703125,
+      "bottom": 419,
+      "font": "500 29px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "SKILL ISSUE OFFLINE",
+    "seat": "p2",
+    "seed": 3,
+    "variant": 1,
+    "locale": "zh",
+    "file": "08-1-zh.png",
+    "quote": {
+      "str": "这局连网都没卡，借口也跟着掉线了。",
+      "x": 57,
+      "y": 387,
+      "right": 531,
+      "bottom": 416,
+      "font": "500 29px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "DEADLOCK DETECTED",
+    "seat": "p1",
+    "seed": 0,
+    "variant": 1,
+    "locale": "en",
+    "file": "09-1-en.png",
+    "quote": {
+      "str": "Both clients insist they won.",
+      "x": 59,
+      "y": 390,
+      "right": 422.2998046875,
+      "bottom": 419,
+      "font": "500 29px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "DEADLOCK DETECTED",
+    "seat": "p1",
+    "seed": 0,
+    "variant": 1,
+    "locale": "zh",
+    "file": "09-1-zh.png",
+    "quote": {
+      "str": "双方客户端都坚称自己赢了，服务器选择装死。",
+      "x": 57,
+      "y": 388,
+      "right": 626,
+      "bottom": 416,
+      "font": "500 28px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "DEADLOCK DETECTED",
+    "seat": "p1",
+    "seed": 1,
+    "variant": 2,
+    "locale": "en",
+    "file": "09-2-en.png",
+    "quote": {
+      "str": "Synchronized lag, synchronized tragedy.",
+      "x": 58,
+      "y": 390,
+      "right": 583.06005859375,
+      "bottom": 419,
+      "font": "500 29px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "DEADLOCK DETECTED",
+    "seat": "p1",
+    "seed": 1,
+    "variant": 2,
+    "locale": "zh",
+    "file": "09-2-zh.png",
+    "quote": {
+      "str": "一样的卡顿，一样的结局，建议加赛一局定生死。",
+      "x": 57,
+      "y": 389,
+      "right": 633,
+      "bottom": 416,
+      "font": "500 27px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "DEADLOCK DETECTED",
+    "seat": "p1",
+    "seed": 2,
+    "variant": 3,
+    "locale": "en",
+    "file": "09-3-en.png",
+    "quote": {
+      "str": "The ref timed out trying to pick a winner.",
+      "x": 57,
+      "y": 390,
+      "right": 595.1669921875,
+      "bottom": 419,
+      "font": "500 29px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "DEADLOCK DETECTED",
+    "seat": "p1",
+    "seed": 2,
+    "variant": 3,
+    "locale": "zh",
+    "file": "09-3-zh.png",
+    "quote": {
+      "str": "裁判算分算到 504 超时，干脆判你们握手言和。",
+      "x": 56,
+      "y": 388,
+      "right": 632.6171875,
+      "bottom": 416,
+      "font": "500 28px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "DEADLOCK DETECTED",
+    "seat": "p1",
+    "seed": 3,
+    "variant": 4,
+    "locale": "en",
+    "file": "09-4-en.png",
+    "quote": {
+      "str": "Two warriors entered. Zero packets settled it.",
+      "x": 57,
+      "y": 390,
+      "right": 646.35595703125,
+      "bottom": 419,
+      "font": "500 29px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  },
+  {
+    "rank": "DEADLOCK DETECTED",
+    "seat": "p1",
+    "seed": 3,
+    "variant": 4,
+    "locale": "zh",
+    "file": "09-4-zh.png",
+    "quote": {
+      "str": "打了整整 45 秒，胜负全被丢包吞干净了。",
+      "x": 57,
+      "y": 387,
+      "right": 579.75341796875,
+      "bottom": 416,
+      "font": "500 29px \"Segoe UI\", system-ui, sans-serif"
+    },
+    "pixelDiff": 0
+  }
+]

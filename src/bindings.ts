@@ -3,13 +3,17 @@ import { skillName } from './labels'
 import { PLAYERS, type PlayerId, type Skill } from './types'
 
 export const ORDER = ['ranged', 'melee', 'dash', 'parry'] as const
-export type Profile = 'mouse' | 'solo' | 'shared'
+const EASY_ORDER = ['ranged', 'dash', 'parry'] as const
+export function skillsFor(easy: boolean) { return easy ? EASY_ORDER : ORDER }
+export type Profile = 'mouse' | 'solo' | 'shared' | 'easy-mouse' | 'easy-solo'
 export type Action = Skill | 'move' | 'adjust' | 'stop' | 'preview'
 export type Bindings = Record<Action, string[]>
 export type Layout = Record<PlayerId, Bindings>
 export type Slot = { id: PlayerId; action: Action; index: number }
 export function profileName(profile: Profile) {
   if (profile === 'shared') return t('Local 2P · Shared keyboard', '本地双人 · 共用键盘')
+  if (profile === 'easy-mouse') return t('Easy · Mouse', '新手 · 键鼠')
+  if (profile === 'easy-solo') return t('Easy · Keyboard', '新手 · 键盘')
   return profile === 'mouse' ? t('Solo · Mouse', '单人 · 键鼠') : t('Solo · Keyboard', '单人 · 键盘')
 }
 const empty: Bindings = { move: [], adjust: [], ranged: [], melee: [], dash: [], parry: [], stop: [], preview: [] }
@@ -29,7 +33,15 @@ export const KEYS: Layout = {
 }
 
 export function defaults(profile: Profile): Layout {
-  return structuredClone({ p1: profile === 'mouse' ? MOUSE : KEYS.p1, p2: profile === 'shared' ? KEYS.p2 : empty })
+  const mouse = profile === 'mouse' || profile === 'easy-mouse'
+  const layout = structuredClone({ p1: mouse ? MOUSE : KEYS.p1, p2: profile === 'shared' ? KEYS.p2 : empty })
+  // Remove unused slots from capture, conflict detection and live key lookup alike.
+  if (profile === 'easy-mouse' || profile === 'easy-solo') {
+    layout.p1.melee = []
+    layout.p1.preview = []
+    layout.p1.adjust = []
+  }
+  return layout
 }
 
 const names = new Map(Object.entries({
